@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { AgentA1Assist } from "./AgentA1Assist";
 import { AgentA2Intel } from "./AgentA2Intel";
+import { AgentA3Reactivate } from "./AgentA3Reactivate";
+import { AgentA4Sync } from "./AgentA4Sync";
+import { AgentA5Network } from "./AgentA5Network";
 
 interface TenantDashboardProps {
   user: any;
@@ -13,7 +16,7 @@ export function TenantDashboard({ user, onLogout }: TenantDashboardProps) {
   const role = user?.role || "operator";
   const roleName = role.replace("_", " ").toUpperCase();
 
-  const [activeTab, setActiveTab] = useState<"dashboard" | "intel" | "flags" | "team">("dashboard");
+  const [activeTab, setActiveTab] = useState<"dashboard" | "intel" | "reactivate" | "audience_sync" | "network_view" | "flags" | "team">("dashboard");
 
   // Reviewer Flag Resolution State
   const [flags, setFlags] = useState([
@@ -52,6 +55,27 @@ export function TenantDashboard({ user, onLogout }: TenantDashboardProps) {
             onClick={(e) => { e.preventDefault(); setActiveTab("intel"); }}
           >
             <span>🎙️</span>Call Intel (Agent A2)
+          </a>
+          <a
+            className={`nav-item ${activeTab === "reactivate" ? "active" : ""}`}
+            href="#"
+            onClick={(e) => { e.preventDefault(); setActiveTab("reactivate"); }}
+          >
+            <span>📣</span>Outbound Sequences (Agent A3)
+          </a>
+          <a
+            className={`nav-item ${activeTab === "audience_sync" ? "active" : ""}`}
+            href="#"
+            onClick={(e) => { e.preventDefault(); setActiveTab("audience_sync"); }}
+          >
+            <span>🎯</span>Audience Sync (Agent A4)
+          </a>
+          <a
+            className={`nav-item ${activeTab === "network_view" ? "active" : ""}`}
+            href="#"
+            onClick={(e) => { e.preventDefault(); setActiveTab("network_view"); }}
+          >
+            <span>🌐</span>Network View (Agent A5)
           </a>
           {role === "reviewer" && (
             <a
@@ -206,6 +230,21 @@ export function TenantDashboard({ user, onLogout }: TenantDashboardProps) {
         {/* TAB 2: AGENT A2 CALL INTEL */}
         {activeTab === "intel" && (
           <AgentA2Intel tenantId={user?.tenantId || "apex-financial"} tenantName={user?.tenantName || "Apex Financial Solutions"} />
+        )}
+
+        {/* TAB 3: AGENT A3 OUTBOUND REACTIVATE */}
+        {activeTab === "reactivate" && (
+          <AgentA3Reactivate tenantId={user?.tenantId || "apex-financial"} tenantName={user?.tenantName || "Apex Financial Solutions"} />
+        )}
+
+        {/* TAB 4: AGENT A4 AUDIENCE SYNC */}
+        {activeTab === "audience_sync" && (
+          <AgentA4Sync tenantId={user?.tenantId || "apex-financial"} tenantName={user?.tenantName || "Apex Financial Solutions"} />
+        )}
+
+        {/* TAB 5: AGENT A5 NETWORK VIEW */}
+        {activeTab === "network_view" && (
+          <AgentA5Network tenantId={user?.tenantId || "apex-financial"} tenantName={user?.tenantName || "Apex Financial Solutions"} />
         )}
 
         {/* TAB 2: POLICY FLAGS QUEUE (FOR REVIEWER) */}
