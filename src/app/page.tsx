@@ -3,10 +3,7 @@
 import { useState, useEffect } from "react";
 import { Login } from "@/components/Login";
 import { Dashboard } from "@/components/Dashboard";
-<<<<<<< HEAD
-=======
 import { TenantDashboard } from "@/components/TenantDashboard";
->>>>>>> phase2
 
 export default function Home() {
   const [user, setUser] = useState<any>(null);
@@ -47,9 +44,6 @@ export default function Home() {
     return <Login onLoginSuccess={handleLoginSuccess} />;
   }
 
-<<<<<<< HEAD
-  return <Dashboard user={user} onLogout={handleLogout} />;
-=======
   // If user is Platform Admin -> render Global Admin Console
   if (user.role === "platform_admin") {
     return <Dashboard user={user} onLogout={handleLogout} />;
@@ -57,5 +51,4 @@ export default function Home() {
 
   // For tenant-scoped roles (tenant_admin, manager, reviewer, operator) -> render Tenant Dashboard!
   return <TenantDashboard user={user} onLogout={handleLogout} />;
->>>>>>> phase2
 }
