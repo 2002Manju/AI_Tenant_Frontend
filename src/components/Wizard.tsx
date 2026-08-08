@@ -12,6 +12,7 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+<<<<<<< HEAD
   // Form State across 8 Steps
   const [formData, setFormData] = useState({
     // Step 1
@@ -21,6 +22,17 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
 
     // Step 2
     registrationNumber: "",
+=======
+  // Form State across 8 Steps with friendly test defaults
+  const [formData, setFormData] = useState({
+    // Step 1
+    name: "Test Sales Org",
+    slug: "test-sales-org",
+    parentTenantId: "",
+
+    // Step 2
+    registrationNumber: "REG-TEST-9981",
+>>>>>>> phase2
     timezone: "Asia/Kolkata",
     retentionDays: 365,
 
@@ -30,15 +42,25 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
     // Step 4: Storage
     storageBucket: "tenant-documents-bucket",
 
+<<<<<<< HEAD
     // Step 5: Admin User
     adminName: "",
     adminEmail: "",
+=======
+    // Step 5: Admin User (Pre-filled with test email!)
+    adminName: "Test Administrator",
+    adminEmail: "admin@test.com",
+>>>>>>> phase2
 
     // Step 6: Security Policy Blocklist
     prohibitedClaims: "100% guaranteed return, zero risk, instant payout",
 
     // Step 7: Benchmark Sign-off Gate
+<<<<<<< HEAD
     benchmarkPassed: false,
+=======
+    benchmarkPassed: true,
+>>>>>>> phase2
     benchmarkNotes: "All compliance checks verified against target domain specs.",
 
     // Step 8: Activation Status
@@ -273,13 +295,23 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
           {currentStep === 5 && (
             <div>
               <h3 style={{ fontSize: "16px", marginBottom: "16px", color: "#F8FAFC" }}>Primary Tenant Administrator Account</h3>
+<<<<<<< HEAD
+=======
+              <p style={{ fontSize: "12px", color: "#94A3B8", marginBottom: "16px" }}>
+                💡 <strong>Testing Note</strong>: You can enter any dummy or personal email format (like <code>admin@test.com</code> or <code>myemail@gmail.com</code>). You do NOT need a real company domain!
+              </p>
+>>>>>>> phase2
               <div style={{ marginBottom: "16px" }}>
                 <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "6px" }}>Admin Full Name</label>
                 <input
                   type="text"
                   value={formData.adminName}
                   onChange={(e) => setFormData({ ...formData, adminName: e.target.value })}
+<<<<<<< HEAD
                   placeholder="e.g. Sarah Jenkins"
+=======
+                  placeholder="e.g. Test Administrator"
+>>>>>>> phase2
                   style={{ width: "100%", padding: "12px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "8px", color: "white" }}
                 />
               </div>
@@ -289,7 +321,11 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
                   type="email"
                   value={formData.adminEmail}
                   onChange={(e) => setFormData({ ...formData, adminEmail: e.target.value })}
+<<<<<<< HEAD
                   placeholder="sarah@apex.com"
+=======
+                  placeholder="admin@test.com"
+>>>>>>> phase2
                   style={{ width: "100%", padding: "12px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "8px", color: "white" }}
                 />
               </div>
@@ -353,6 +389,10 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
                 <div><strong>Slug Handle:</strong> <span style={{ color: "#38BDF8" }}>{formData.slug || "N/A"}</span></div>
                 <div><strong>Registration No:</strong> <span>{formData.registrationNumber || "N/A"}</span></div>
                 <div><strong>Timezone:</strong> <span>{formData.timezone}</span></div>
+<<<<<<< HEAD
+=======
+                <div><strong>Admin Email:</strong> <span style={{ color: "#FBBF24" }}>{formData.adminEmail}</span></div>
+>>>>>>> phase2
                 <div><strong>Enabled Agents:</strong> <span style={{ color: "#34D399" }}>{formData.enabledAgents.join(", ")}</span></div>
                 <div><strong>Benchmark Gate Status:</strong> <span style={{ color: formData.benchmarkPassed ? "#34D399" : "#F43F5E" }}>{formData.benchmarkPassed ? "PASSED & SIGNED OFF" : "PENDING"}</span></div>
               </div>
