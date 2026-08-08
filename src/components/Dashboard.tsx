@@ -64,32 +64,32 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
 
         <p className="workspace-label">WORKSPACE</p>
         <nav>
-          <a className={`nav-item ${activeTab === "overview" ? "active" : ""}`} href="#overview" onClick={() => { setActiveTab("overview"); setMobileMenuOpen(false); }}>
+          <a className={`nav-item ${activeTab === "overview" ? "active" : ""}`} href="#" onClick={(e) => { e.preventDefault(); setActiveTab("overview"); setMobileMenuOpen(false); }}>
             <span>OV</span>Overview
           </a>
-          <a className="nav-item" href="#tenants" onClick={() => { setActiveTab("overview"); setMobileMenuOpen(false); }}>
+          <a className="nav-item" href="#" onClick={(e) => { e.preventDefault(); setActiveTab("overview"); setMobileMenuOpen(false); }}>
             <span>TN</span>Tenants
           </a>
-          <a className="nav-item" href="#agents" onClick={() => { setActiveTab("overview"); setMobileMenuOpen(false); }}>
+          <a className="nav-item" href="#" onClick={(e) => { e.preventDefault(); setActiveTab("overview"); setMobileMenuOpen(false); }}>
             <span>AG</span>Agents
           </a>
-          <a className={`nav-item ${activeTab === "catalog" ? "active" : ""}`} href="#catalog" onClick={() => { setActiveTab("catalog"); setMobileMenuOpen(false); }}>
+          <a className={`nav-item ${activeTab === "catalog" ? "active" : ""}`} href="#" onClick={(e) => { e.preventDefault(); setActiveTab("catalog"); setMobileMenuOpen(false); }}>
             <span>CA</span>Catalog
           </a>
-          <a className={`nav-item ${activeTab === "usage" ? "active" : ""}`} href="#usage" onClick={() => { setActiveTab("usage"); setMobileMenuOpen(false); }}>
+          <a className={`nav-item ${activeTab === "usage" ? "active" : ""}`} href="#" onClick={(e) => { e.preventDefault(); setActiveTab("usage"); setMobileMenuOpen(false); }}>
             <span>US</span>Usage & Health
           </a>
-          <a className={`nav-item ${activeTab === "prompts" ? "active" : ""}`} href="#prompts" onClick={() => { setActiveTab("prompts"); setMobileMenuOpen(false); }}>
+          <a className={`nav-item ${activeTab === "prompts" ? "active" : ""}`} href="#" onClick={(e) => { e.preventDefault(); setActiveTab("prompts"); setMobileMenuOpen(false); }}>
             <span>PR</span>Prompts
           </a>
         </nav>
 
         <p className="workspace-label lower-label">OPERATIONS</p>
         <nav>
-          <a className={`nav-item ${activeTab === "alerts" ? "active" : ""}`} href="#alerts" onClick={() => { setActiveTab("alerts"); setMobileMenuOpen(false); }}>
+          <a className={`nav-item ${activeTab === "alerts" ? "active" : ""}`} href="#" onClick={(e) => { e.preventDefault(); setActiveTab("alerts"); setMobileMenuOpen(false); }}>
             <span>AL</span>Alerts & Export
           </a>
-          <a className="nav-item" href="#settings">
+          <a className="nav-item" href="#" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); }}>
             <span>SE</span>Settings
           </a>
         </nav>
