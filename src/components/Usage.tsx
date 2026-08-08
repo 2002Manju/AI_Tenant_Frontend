@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { getApiBaseUrl } from "@/config/api";
 
 export function Usage() {
   const [usageEvents, setUsageEvents] = useState<any[]>([]);
@@ -13,9 +14,10 @@ export function Usage() {
 
   async function fetchData() {
     try {
+      const baseUrl = getApiBaseUrl();
       const [usageRes, intRes] = await Promise.all([
-        fetch("http://localhost:4000/api/v1/usage"),
-        fetch("http://localhost:4000/api/v1/usage/integrations")
+        fetch(`${baseUrl}/api/v1/usage`),
+        fetch(`${baseUrl}/api/v1/usage/integrations`)
       ]);
 
       if (usageRes.ok) {

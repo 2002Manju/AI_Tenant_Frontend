@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getApiBaseUrl } from "@/config/api";
 
 interface WizardProps {
   onClose: () => void;
@@ -75,7 +76,8 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:4000/api/v1/tenants", {
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/v1/tenants`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -92,7 +94,7 @@ export function Wizard({ onClose, onSuccess }: WizardProps) {
         setError(data.error || "Failed to provision tenant.");
       }
     } catch (err) {
-      setError("Backend API Server is not reachable at http://localhost:4000");
+      setError(`Backend API Server is not reachable at ${getApiBaseUrl()}`);
     } finally {
       setLoading(false);
     }

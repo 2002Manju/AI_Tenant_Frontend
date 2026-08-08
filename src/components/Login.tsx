@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { getApiBaseUrl } from "@/config/api";
+
 interface LoginProps {
   onLoginSuccess: (user: any) => void;
 }
@@ -20,7 +22,8 @@ export function Login({ onLoginSuccess }: LoginProps) {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:4000/api/v1/auth/login", {
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/v1/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, role }),
@@ -33,7 +36,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
         setError(data.error || "Login failed");
       }
     } catch (err) {
-      setError("Cannot reach Backend API Server on http://localhost:4000");
+      setError(`Cannot reach Backend API Server on ${getApiBaseUrl()}`);
     } finally {
       setLoading(false);
     }

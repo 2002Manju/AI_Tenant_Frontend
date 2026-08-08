@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { getApiBaseUrl } from "@/config/api";
 
 interface AgentA1Props {
   tenantId?: string;
+  tenantName?: string;
 }
 
-export function AgentA1Assist({ tenantId = "test-sales-org" }: AgentA1Props) {
+export function AgentA1Assist({ tenantId = "apex-financial", tenantName = "Apex Financial Solutions" }: AgentA1Props) {
   const [queryText, setQueryText] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
@@ -25,7 +27,8 @@ export function AgentA1Assist({ tenantId = "test-sales-org" }: AgentA1Props) {
     setResult(null);
 
     try {
-      const res = await fetch("http://localhost:4000/api/v1/agents/a1/query", {
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/v1/agents/a1/query`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -40,7 +43,7 @@ export function AgentA1Assist({ tenantId = "test-sales-org" }: AgentA1Props) {
       console.error("Error executing Agent A1 query:", err);
       setResult({
         success: false,
-        error: "Backend API Server is not reachable at http://localhost:4000"
+        error: `Backend API Server is not reachable at ${getApiBaseUrl()}`
       });
     } finally {
       setLoading(false);

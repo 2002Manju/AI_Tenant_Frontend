@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { getApiBaseUrl } from "@/config/api";
 
 interface CatalogProps {
   tenants: any[];
@@ -36,7 +37,8 @@ export function Catalog({ tenants }: CatalogProps) {
     if (!tenantId) return;
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:4000/api/v1/tenants/${tenantId}/catalog`);
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/v1/tenants/${tenantId}/catalog`);
       if (!res.ok) {
         setDocuments([]);
         return;
@@ -60,7 +62,8 @@ export function Catalog({ tenants }: CatalogProps) {
     setUploadError("");
 
     try {
-      const res = await fetch(`http://localhost:4000/api/v1/tenants/${selectedTenantId}/catalog/upload`, {
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/v1/tenants/${selectedTenantId}/catalog/upload`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -87,7 +90,7 @@ export function Catalog({ tenants }: CatalogProps) {
         setUploadError(data?.error || "Failed to upload document.");
       }
     } catch (err) {
-      setUploadError("Backend API Server is not reachable at http://localhost:4000");
+      setUploadError(`Backend API Server is not reachable at ${getApiBaseUrl()}`);
     } finally {
       setUploadLoading(false);
     }

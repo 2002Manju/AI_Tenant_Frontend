@@ -7,10 +7,11 @@ import { Catalog } from "./Catalog";
 import { Usage } from "./Usage";
 import { Prompts } from "./Prompts";
 import { Alerts } from "./Alerts";
+import { getApiBaseUrl } from "@/config/api";
 
 interface DashboardProps {
-  user: any;
-  onLogout: () => void;
+  user?: any;
+  onLogout?: () => void;
 }
 
 export function Dashboard({ user, onLogout }: DashboardProps) {
@@ -26,7 +27,8 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
 
   async function fetchTenants() {
     try {
-      const res = await fetch("http://localhost:4000/api/v1/tenants");
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/v1/tenants`);
       const data = await res.json();
       if (data && data.success) {
         setTenants(data.tenants || []);
