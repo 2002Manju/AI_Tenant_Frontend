@@ -37,6 +37,13 @@ export function AgentA1Assist({ tenantId = "apex-financial", tenantName = "Apex 
         }),
       });
 
+      if (!res.ok) {
+        setResult({
+          success: false,
+          error: `Backend API returned HTTP status ${res.status}`
+        });
+        return;
+      }
       const data = await res.json();
       setResult(data);
     } catch (err) {

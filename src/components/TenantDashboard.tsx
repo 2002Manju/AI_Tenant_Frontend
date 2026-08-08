@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AgentA1Assist } from "./AgentA1Assist";
+import { AgentA2Intel } from "./AgentA2Intel";
 
 interface TenantDashboardProps {
   user: any;
@@ -12,7 +13,7 @@ export function TenantDashboard({ user, onLogout }: TenantDashboardProps) {
   const role = user?.role || "operator";
   const roleName = role.replace("_", " ").toUpperCase();
 
-  const [activeTab, setActiveTab] = useState<"dashboard" | "flags" | "team">("dashboard");
+  const [activeTab, setActiveTab] = useState<"dashboard" | "intel" | "flags" | "team">("dashboard");
 
   // Reviewer Flag Resolution State
   const [flags, setFlags] = useState([
@@ -40,15 +41,22 @@ export function TenantDashboard({ user, onLogout }: TenantDashboardProps) {
         <nav>
           <a
             className={`nav-item ${activeTab === "dashboard" ? "active" : ""}`}
-            href="#dashboard"
+            href="#"
             onClick={(e) => { e.preventDefault(); setActiveTab("dashboard"); }}
           >
             <span>DB</span>Dashboard
           </a>
+          <a
+            className={`nav-item ${activeTab === "intel" ? "active" : ""}`}
+            href="#"
+            onClick={(e) => { e.preventDefault(); setActiveTab("intel"); }}
+          >
+            <span>🎙️</span>Call Intel (Agent A2)
+          </a>
           {role === "reviewer" && (
             <a
               className={`nav-item ${activeTab === "flags" ? "active" : ""}`}
-              href="#flags"
+              href="#"
               onClick={(e) => { e.preventDefault(); setActiveTab("flags"); }}
             >
               <span>FG</span>Policy Flags <b>{flags.length}</b>
@@ -57,7 +65,7 @@ export function TenantDashboard({ user, onLogout }: TenantDashboardProps) {
           {(role === "tenant_admin" || role === "unit_manager") && (
             <a
               className={`nav-item ${activeTab === "team" ? "active" : ""}`}
-              href="#team"
+              href="#"
               onClick={(e) => { e.preventDefault(); setActiveTab("team"); }}
             >
               <span>TM</span>Team Scope
@@ -185,9 +193,19 @@ export function TenantDashboard({ user, onLogout }: TenantDashboardProps) {
 
                 {/* Agent A1 Live Operator Q&A Console */}
                 <AgentA1Assist tenantId={user?.tenantId || "test-sales-org"} />
+
+                {/* Agent A2 Call Intel & Compliance Scoring Console */}
+                <div style={{ marginTop: "32px" }}>
+                  <AgentA2Intel tenantId={user?.tenantId || "apex-financial"} tenantName={user?.tenantName || "Apex Financial Solutions"} />
+                </div>
               </div>
             )}
           </>
+        )}
+
+        {/* TAB 2: AGENT A2 CALL INTEL */}
+        {activeTab === "intel" && (
+          <AgentA2Intel tenantId={user?.tenantId || "apex-financial"} tenantName={user?.tenantName || "Apex Financial Solutions"} />
         )}
 
         {/* TAB 2: POLICY FLAGS QUEUE (FOR REVIEWER) */}

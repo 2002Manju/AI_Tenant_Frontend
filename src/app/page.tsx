@@ -10,6 +10,11 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Clean URL hash if present
+    if (typeof window !== "undefined" && window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+
     // Check saved session in localStorage
     const savedUser = localStorage.getItem("agent_platform_user");
     if (savedUser) {
@@ -30,6 +35,9 @@ export default function Home() {
   function handleLogout() {
     setUser(null);
     localStorage.removeItem("agent_platform_user");
+    if (typeof window !== "undefined" && window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   }
 
   if (loading) {
