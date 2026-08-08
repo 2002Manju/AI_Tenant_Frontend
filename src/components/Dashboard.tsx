@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { agents, setupSteps } from "../shared/platform";
+import { agents } from "../shared/platform";
+import { Wizard } from "./Wizard";
 
 interface DashboardProps {
   user: any;
@@ -11,9 +12,7 @@ interface DashboardProps {
 export function Dashboard({ user, onLogout }: DashboardProps) {
   const [tenants, setTenants] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showModal, setShowModal] = useState(false);
-  const [formName, setFormName] = useState("");
-  const [formSlug, setFormSlug] = useState("");
+  const [showWizard, setShowWizard] = useState(false);
 
   useEffect(() => {
     fetchTenants();
@@ -30,35 +29,6 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
       console.error("Error connecting to backend API:", err);
     } finally {
       setLoading(false);
-    }
-  }
-
-  async function handleCreateTenant(e: React.FormEvent) {
-    e.preventDefault();
-    if (!formName || !formSlug) return;
-
-    try {
-      const res = await fetch("http://localhost:4000/api/v1/tenants", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formName,
-          slug: formSlug.toLowerCase().replace(/\s+/g, "-"),
-          enabledAgents: ["call_assist", "call_intel"]
-        }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        setShowModal(false);
-        setFormName("");
-        setFormSlug("");
-        fetchTenants();
-      } else {
-        alert(data.error || "Failed to create tenant");
-      }
-    } catch (err) {
-      alert("Backend API Server is not reachable at http://localhost:4000");
     }
   }
 
@@ -131,28 +101,28 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
             <p className="eyebrow">PLATFORM ADMINISTRATION</p>
             <h1>Welcome back, {user?.name || "Manju"}.</h1>
           </div>
-          <button className="primary-button" onClick={() => setShowModal(true)}>
-            + Create Tenant
+          <button className="primary-button" onClick={() => setShowWizard(true)}>
+            + Launch 8-Step Provisioning Wizard
           </button>
         </header>
 
         <section className="welcome-card">
           <div>
-            <span className="phase-pill">MVP — FOUNDATION LIVE</span>
+            <span className="phase-pill">MVP — FOUNDATION & WIZARD LIVE</span>
             <h2>Connected to PostgreSQL Supabase Database.</h2>
             <p>
-              Signed in as <strong style={{ color: "#38BDF8" }}>{user?.role || "platform_admin"}</strong>. Tenant isolation and RLS permissions active.
+              Signed in as <strong style={{ color: "#38BDF8" }}>{user?.role || "platform_admin"}</strong>. Step 7 Benchmark Sign-Off Gate active.
             </p>
           </div>
           <div className="progress-block">
             <div className="progress-heading">
-              <span>Foundation Progress</span>
-              <strong>18%</strong>
+              <span>Foundation & Wizard Progress</span>
+              <strong>28%</strong>
             </div>
             <div className="progress-track">
-              <span style={{ width: "18%" }} />
+              <span style={{ width: "28%" }} />
             </div>
-            <small>Database schema & backend API active</small>
+            <small>Database schema, API & 8-step wizard active</small>
           </div>
         </section>
 
@@ -181,47 +151,15 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
           </article>
         </section>
 
-        {/* Modal Form for Provisioning Tenant */}
-        {showModal && (
-          <div style={{
-            position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0,0,0,0.8)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100
-          }}>
-            <form onSubmit={handleCreateTenant} style={{
-              background: "#121620", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "32px", width: "400px"
-            }}>
-              <h2 style={{ fontSize: "20px", marginBottom: "16px" }}>Provision New Tenant</h2>
-              <div style={{ marginBottom: "16px" }}>
-                <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "6px" }}>Tenant Name</label>
-                <input
-                  type="text"
-                  value={formName}
-                  onChange={(e) => {
-                    setFormName(e.target.value);
-                    setFormSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, "-"));
-                  }}
-                  placeholder="e.g. Acme Sales Corp"
-                  required
-                  style={{ width: "100%", padding: "10px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", color: "white" }}
-                />
-              </div>
-              <div style={{ marginBottom: "24px" }}>
-                <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "6px" }}>Tenant Slug</label>
-                <input
-                  type="text"
-                  value={formSlug}
-                  onChange={(e) => setFormSlug(e.target.value)}
-                  placeholder="acme-sales"
-                  required
-                  style={{ width: "100%", padding: "10px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", color: "white" }}
-                />
-              </div>
-              <div style={{ display: "flex", gap: "12px", justifyContent: "flex-end" }}>
-                <button type="button" onClick={() => setShowModal(false)} className="secondary-button" style={{ width: "auto" }}>Cancel</button>
-                <button type="submit" className="primary-button">Provision Tenant</button>
-              </div>
-            </form>
-          </div>
+        {/* Launch Guided Provisioning Wizard */}
+        {showWizard && (
+          <Wizard
+            onClose={() => setShowWizard(false)}
+            onSuccess={() => {
+              fetchTenants();
+              setShowWizard(false);
+            }}
+          />
         )}
 
         <div className="two-column">
@@ -233,7 +171,7 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
               </div>
             </div>
             {tenants.length === 0 ? (
-              <p style={{ fontSize: "13px", color: "#94A3B8" }}>No tenants provisioned yet. Click "+ Create Tenant" to add your first tenant!</p>
+              <p style={{ fontSize: "13px", color: "#94A3B8" }}>No tenants provisioned yet. Click "+ Launch 8-Step Provisioning Wizard" to deploy your first tenant!</p>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 {tenants.map((t) => (
