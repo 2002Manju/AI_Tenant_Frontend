@@ -58,30 +58,30 @@ export function AgentA1Assist({ tenantId = "apex-financial", tenantName = "Apex 
   }
 
   return (
-    <div style={{ background: "#0D1117", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "24px", marginBottom: "28px" }}>
+    <div style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "16px", padding: "24px", marginBottom: "28px", boxShadow: "0 4px 14px rgba(0,0,0,0.03)" }}>
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
         <div>
-          <span style={{ fontSize: "10px", fontWeight: "700", color: "#38BDF8", letterSpacing: "0.12em", textTransform: "uppercase" }}>
+          <span style={{ fontSize: "10px", fontWeight: "700", color: "#0284C7", letterSpacing: "0.12em", textTransform: "uppercase" }}>
             AGENT A1 · LIVE GROUNDED CALL ASSIST
           </span>
-          <h2 style={{ fontSize: "20px", fontWeight: "800", marginTop: "2px" }}>
+          <h2 style={{ fontSize: "20px", fontWeight: "800", marginTop: "2px", color: "var(--text-main)" }}>
             Real-Time Operator Q&amp;A Search
           </h2>
         </div>
-        <span style={{ fontSize: "11px", background: "rgba(16,185,129,0.15)", color: "#34D399", padding: "4px 10px", borderRadius: "99px", fontWeight: "700" }}>
-          Target Latency &lt;8s
+        <span style={{ fontSize: "11px", background: "#ECFDF5", color: "#059669", border: "1px solid #A7F3D0", padding: "4px 10px", borderRadius: "99px", fontWeight: "700" }}>
+          Target Latency &lt;1.3s
         </span>
       </div>
 
       {/* Quick Prompt Chips */}
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "16px" }}>
-        <span style={{ fontSize: "12px", color: "#64748B", alignSelf: "center" }}>Sample Queries:</span>
+        <span style={{ fontSize: "12px", color: "var(--text-muted)", alignSelf: "center", fontWeight: 600 }}>Sample Queries:</span>
         {sampleQueries.map((sq, i) => (
           <button
             key={i}
             onClick={() => { setQueryText(sq); handleSearch(sq); }}
-            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#CBD5E1", padding: "4px 12px", borderRadius: "99px", fontSize: "12px", cursor: "pointer" }}
+            style={{ background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", color: "var(--text-main)", padding: "4px 12px", borderRadius: "99px", fontSize: "12px", cursor: "pointer", fontWeight: 500 }}
           >
             {sq}
           </button>
@@ -96,7 +96,7 @@ export function AgentA1Assist({ tenantId = "apex-financial", tenantName = "Apex 
           onChange={(e) => setQueryText(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder="Ask a customer question during live call (e.g. 'What is the refund policy?')..."
-          style={{ flex: 1, padding: "12px 16px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "10px", color: "white", fontSize: "14px" }}
+          style={{ flex: 1, padding: "12px 16px", background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "10px", color: "var(--text-main)", fontSize: "14px" }}
         />
         <button
           disabled={loading || !queryText.trim()}
@@ -110,31 +110,31 @@ export function AgentA1Assist({ tenantId = "apex-financial", tenantName = "Apex 
 
       {/* Agent A1 Answer Card */}
       {result && (
-        <div style={{ background: result.blocked ? "rgba(244,63,94,0.08)" : "rgba(56,189,248,0.06)", border: result.blocked ? "1px solid rgba(244,63,94,0.3)" : "1px solid rgba(56,189,248,0.2)", borderRadius: "12px", padding: "20px" }}>
+        <div style={{ background: result.blocked ? "#FFF1F2" : "#EFF6FF", border: result.blocked ? "1px solid #FECDD3" : "1px solid #BAE6FD", borderRadius: "12px", padding: "20px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-            <strong style={{ fontSize: "13px", color: result.blocked ? "#F43F5E" : "#38BDF8" }}>
+            <strong style={{ fontSize: "13px", color: result.blocked ? "#E11D48" : "#0284C7" }}>
               {result.blocked ? "🚫 PROHIBITED CLAIM INTERCEPTED" : "✅ VERIFIED FACTUAL ANSWER"}
             </strong>
             <div style={{ display: "flex", gap: "10px" }}>
               {result.latencyMs && (
-                <span style={{ fontSize: "11px", color: "#34D399", background: "rgba(16,185,129,0.15)", padding: "2px 8px", borderRadius: "4px" }}>
+                <span style={{ fontSize: "11px", color: "#059669", background: "#ECFDF5", padding: "2px 8px", borderRadius: "4px", fontWeight: 700 }}>
                   ⚡ {result.latencyMs} ms
                 </span>
               )}
               {result.confidence && (
-                <span style={{ fontSize: "11px", color: "#FBBF24", background: "rgba(245,158,11,0.15)", padding: "2px 8px", borderRadius: "4px" }}>
+                <span style={{ fontSize: "11px", color: "#D97706", background: "#FEF3C7", padding: "2px 8px", borderRadius: "4px", fontWeight: 700 }}>
                   Confidence: {result.confidence}
                 </span>
               )}
             </div>
           </div>
 
-          <p style={{ fontSize: "14.5px", color: "#F8FAFC", lineHeight: "1.6", marginBottom: "14px" }}>
+          <p style={{ fontSize: "14.5px", color: "var(--text-main)", lineHeight: "1.6", marginBottom: "14px", fontWeight: 500 }}>
             {result.answer || result.error}
           </p>
 
           {result.sources && result.sources.length > 0 && (
-            <div style={{ fontSize: "12px", color: "#94A3B8", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "10px" }}>
+            <div style={{ fontSize: "12px", color: "var(--text-muted)", borderTop: "1px solid var(--bg-card-border)", paddingTop: "10px" }}>
               <strong>Verified Sources:</strong> {result.sources.join(" · ")}
             </div>
           )}

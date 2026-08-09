@@ -59,19 +59,19 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
   return (
     <div style={{ padding: "24px", maxWidth: "900px", margin: "0 auto" }}>
       <div style={{
-        background: "rgba(18, 22, 32, 0.85)",
-        backdropFilter: "blur(20px)",
-        border: "1px solid rgba(255, 255, 255, 0.1)",
+        background: "var(--bg-card)",
+        border: "1px solid var(--bg-card-border)",
         borderRadius: "16px",
         padding: "24px",
-        boxShadow: "0 20px 40px rgba(0,0,0,0.5)"
+        boxShadow: "0 4px 14px rgba(0,0,0,0.03)"
       }}>
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
           <div>
             <span style={{
-              background: "rgba(52, 211, 153, 0.15)",
-              color: "#34D399",
+              background: "#ECFDF5",
+              color: "#059669",
+              border: "1px solid #A7F3D0",
               padding: "4px 10px",
               borderRadius: "999px",
               fontSize: "12px",
@@ -80,17 +80,17 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
             }}>
               AGENT A2 — CALL-INTEL
             </span>
-            <h2 style={{ color: "#F8FAFC", margin: "8px 0 0 0", fontSize: "20px", fontWeight: 700 }}>
+            <h2 style={{ color: "var(--text-main)", margin: "8px 0 0 0", fontSize: "20px", fontWeight: 700 }}>
               Telephony Recording Processing & Compliance Scorecard
             </h2>
           </div>
-          <span style={{ color: "#94A3B8", fontSize: "13px" }}>Tenant: <strong style={{ color: "#38BDF8" }}>{tenantName}</strong></span>
+          <span style={{ color: "var(--text-muted)", fontSize: "13px" }}>Tenant: <strong style={{ color: "#0284C7" }}>{tenantName}</strong></span>
         </div>
 
         {/* Input Controls */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "20px" }}>
           <div>
-            <label style={{ display: "block", color: "#94A3B8", fontSize: "13px", marginBottom: "6px" }}>
+            <label style={{ display: "block", color: "var(--text-muted)", fontSize: "13px", marginBottom: "6px", fontWeight: 600 }}>
               Call Duration (Seconds)
             </label>
             <div style={{ display: "flex", gap: "8px" }}>
@@ -100,9 +100,9 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
                 onChange={(e) => setCallDuration(Number(e.target.value))}
                 style={{
                   flex: 1,
-                  background: "rgba(0,0,0,0.3)",
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  color: "#fff",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--bg-card-border)",
+                  color: "var(--text-main)",
                   padding: "10px 14px",
                   borderRadius: "8px",
                   fontSize: "14px"
@@ -111,13 +111,14 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
               <button
                 onClick={() => setCallDuration(10)}
                 style={{
-                  background: callDuration === 10 ? "#F43F5E" : "rgba(255,255,255,0.05)",
-                  color: "#fff",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: callDuration === 10 ? "#E11D48" : "var(--bg-dark)",
+                  color: callDuration === 10 ? "#fff" : "var(--text-main)",
+                  border: "1px solid var(--bg-card-border)",
                   padding: "8px 12px",
                   borderRadius: "8px",
                   fontSize: "12px",
-                  cursor: "pointer"
+                  cursor: "pointer",
+                  fontWeight: 600
                 }}
               >
                 10s (Short Call)
@@ -125,13 +126,14 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
               <button
                 onClick={() => setCallDuration(42)}
                 style={{
-                  background: callDuration === 42 ? "#34D399" : "rgba(255,255,255,0.05)",
-                  color: "#fff",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: callDuration === 42 ? "#059669" : "var(--bg-dark)",
+                  color: callDuration === 42 ? "#fff" : "var(--text-main)",
+                  border: "1px solid var(--bg-card-border)",
                   padding: "8px 12px",
                   borderRadius: "8px",
                   fontSize: "12px",
-                  cursor: "pointer"
+                  cursor: "pointer",
+                  fontWeight: 600
                 }}
               >
                 42s (Normal Sales Call)
@@ -140,7 +142,7 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
           </div>
 
           <div>
-            <label style={{ display: "block", color: "#94A3B8", fontSize: "13px", marginBottom: "6px" }}>
+            <label style={{ display: "block", color: "var(--text-muted)", fontSize: "13px", marginBottom: "6px", fontWeight: 600 }}>
               Simulated Speech Transcript (Optional)
             </label>
             <input
@@ -150,9 +152,9 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
               onChange={(e) => setCustomText(e.target.value)}
               style={{
                 width: "100%",
-                background: "rgba(0,0,0,0.3)",
-                border: "1px solid rgba(255,255,255,0.15)",
-                color: "#fff",
+                background: "var(--bg-card)",
+                border: "1px solid var(--bg-card-border)",
+                color: "var(--text-main)",
                 padding: "10px 14px",
                 borderRadius: "8px",
                 fontSize: "14px"
@@ -166,7 +168,7 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
           disabled={loading}
           style={{
             width: "100%",
-            background: "linear-gradient(135deg, #10B981, #059669)",
+            background: "linear-gradient(135deg, #059669, #047857)",
             color: "#fff",
             border: "none",
             padding: "12px",
@@ -181,19 +183,19 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
 
         {/* Output Results */}
         {result && (
-          <div style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+          <div style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid var(--bg-card-border)" }}>
             {/* Duration Gate Badge */}
             {result.status === "skipped" ? (
               <div style={{
-                background: "rgba(244, 63, 94, 0.1)",
-                border: "1px solid #F43F5E",
+                background: "#FFF1F2",
+                border: "1px solid #FECDD3",
                 borderRadius: "10px",
                 padding: "16px",
-                color: "#F43F5E",
+                color: "#E11D48",
                 fontSize: "14px"
               }}>
                 <strong>🛑 DURATION GATE SKIPPED:</strong> {result.message}
-                <div style={{ fontSize: "12px", marginTop: "4px", color: "#94A3B8" }}>
+                <div style={{ fontSize: "12px", marginTop: "4px", color: "var(--text-muted)" }}>
                   Cost Efficiency Savings: <strong>$0.05 saved</strong> on unnecessary STT API calls.
                 </div>
               </div>
@@ -204,26 +206,26 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  background: result.complianceScoreCard?.status === "flagged" ? "rgba(244, 63, 94, 0.12)" : "rgba(52, 211, 153, 0.12)",
-                  border: `1px solid ${result.complianceScoreCard?.status === "flagged" ? "#F43F5E" : "#34D399"}`,
+                  background: result.complianceScoreCard?.status === "flagged" ? "#FFF1F2" : "#ECFDF5",
+                  border: `1px solid ${result.complianceScoreCard?.status === "flagged" ? "#FECDD3" : "#A7F3D0"}`,
                   borderRadius: "12px",
                   padding: "16px 20px",
                   marginBottom: "20px"
                 }}>
                   <div>
-                    <span style={{ fontSize: "12px", color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                    <span style={{ fontSize: "12px", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 700 }}>
                       COMPLIANCE SCORECARD
                     </span>
-                    <h3 style={{ color: "#fff", margin: "4px 0 0 0", fontSize: "24px" }}>
-                      Score: <strong style={{ color: result.complianceScoreCard?.complianceScore < 70 ? "#F43F5E" : "#34D399" }}>
+                    <h3 style={{ color: "var(--text-main)", margin: "4px 0 0 0", fontSize: "24px", fontWeight: 800 }}>
+                      Score: <strong style={{ color: result.complianceScoreCard?.complianceScore < 70 ? "#E11D48" : "#059669" }}>
                         {result.complianceScoreCard?.complianceScore} / 100
                       </strong>
                     </h3>
                   </div>
 
                   <span style={{
-                    background: result.complianceScoreCard?.status === "flagged" ? "#F43F5E" : "#34D399",
-                    color: "#0A0C10",
+                    background: result.complianceScoreCard?.status === "flagged" ? "#E11D48" : "#059669",
+                    color: "#FFFFFF",
                     padding: "6px 16px",
                     borderRadius: "999px",
                     fontWeight: 800,
@@ -235,19 +237,20 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
 
                 {/* Score Breakdown Rules */}
                 <div style={{ marginBottom: "20px" }}>
-                  <h4 style={{ color: "#38BDF8", fontSize: "14px", margin: "0 0 10px 0" }}>Rule Component Breakdown:</h4>
+                  <h4 style={{ color: "#0284C7", fontSize: "14px", margin: "0 0 10px 0", fontWeight: 700 }}>Rule Component Breakdown:</h4>
                   {result.complianceScoreCard?.scoreReason?.map((r: any, idx: number) => (
                     <div key={idx} style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      background: "rgba(0,0,0,0.2)",
+                      background: "var(--bg-dark)",
+                      border: "1px solid var(--bg-card-border)",
                       padding: "8px 12px",
                       borderRadius: "6px",
                       marginBottom: "6px",
                       fontSize: "13px"
                     }}>
-                      <span style={{ color: "#F8FAFC" }}>{r.rule}: {r.details}</span>
-                      <span style={{ color: r.status === "FAILED" ? "#F43F5E" : "#34D399", fontWeight: 700 }}>
+                      <span style={{ color: "var(--text-main)", fontWeight: 500 }}>{r.rule}: {r.details}</span>
+                      <span style={{ color: r.status === "FAILED" ? "#E11D48" : "#059669", fontWeight: 700 }}>
                         {r.status === "FAILED" ? `-${r.pointsDeducted} pts` : "0 pts penalty"}
                       </span>
                     </div>
@@ -256,10 +259,10 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
 
                 {/* Diarized Transcript with Speaker-Aware Contextual Highlighting */}
                 <div>
-                  <h4 style={{ color: "#38BDF8", fontSize: "14px", margin: "0 0 10px 0" }}>
+                  <h4 style={{ color: "#0284C7", fontSize: "14px", margin: "0 0 10px 0", fontWeight: 700 }}>
                     Speech-to-Text Diarization Transcript (Speaker-Aware Context Analysis):
                   </h4>
-                  <div style={{ background: "#06080C", borderRadius: "10px", padding: "14px", maxHeight: "300px", overflowY: "auto" }}>
+                  <div style={{ background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", borderRadius: "10px", padding: "14px", maxHeight: "300px", overflowY: "auto" }}>
                     {result.transcription?.utterances?.map((u: any, idx: number) => {
                       const isOperator = u.role === "operator" || u.speaker?.includes("Speaker 0");
                       const violations = result.complianceScoreCard?.detectedViolations || [];
@@ -280,27 +283,27 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
                             marginBottom: "10px",
                             padding: (matchedViolation || matchedInquiry) ? "10px 12px" : "4px 0",
                             background: matchedViolation
-                              ? "rgba(244, 63, 94, 0.15)"
+                              ? "#FFF1F2"
                               : matchedInquiry
-                              ? "rgba(56, 189, 248, 0.08)"
+                              ? "#EFF6FF"
                               : "transparent",
                             border: matchedViolation
-                              ? "1px solid #F43F5E"
+                              ? "1px solid #FECDD3"
                               : matchedInquiry
-                              ? "1px solid rgba(56, 189, 248, 0.3)"
+                              ? "1px solid #BAE6FD"
                               : "none",
                             borderRadius: (matchedViolation || matchedInquiry) ? "8px" : "0",
                             fontSize: "13.5px"
                           }}
                         >
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                            <strong style={{ color: isOperator ? "#38BDF8" : "#FBBF24" }}>
+                            <strong style={{ color: isOperator ? "#0284C7" : "#D97706" }}>
                               {u.speaker} [{u.timestamp}]:
                             </strong>
                             {matchedViolation && (
                               <span style={{
-                                background: "#F43F5E",
-                                color: "#0A0C10",
+                                background: "#E11D48",
+                                color: "#FFFFFF",
                                 padding: "2px 8px",
                                 borderRadius: "4px",
                                 fontSize: "11px",
@@ -311,9 +314,9 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
                             )}
                             {matchedInquiry && (
                               <span style={{
-                                background: "rgba(56, 189, 248, 0.2)",
-                                color: "#38BDF8",
-                                border: "1px solid #38BDF8",
+                                background: "#EFF6FF",
+                                color: "#0284C7",
+                                border: "1px solid #BAE6FD",
                                 padding: "2px 8px",
                                 borderRadius: "4px",
                                 fontSize: "11px",
@@ -323,16 +326,16 @@ export function AgentA2Intel({ tenantId = "apex-financial", tenantName = "Apex F
                               </span>
                             )}
                           </div>
-                          <div style={{ color: matchedViolation ? "#FFF" : "#E2E8F0", marginTop: "4px", fontWeight: matchedViolation ? 600 : 400 }}>
+                          <div style={{ color: matchedViolation ? "#E11D48" : "var(--text-main)", marginTop: "4px", fontWeight: matchedViolation ? 600 : 400 }}>
                             {u.text}
                           </div>
                           {matchedViolation && (
-                            <div style={{ color: "#F43F5E", fontSize: "11.5px", marginTop: "4px", fontStyle: "italic" }}>
+                            <div style={{ color: "#E11D48", fontSize: "11.5px", marginTop: "4px", fontStyle: "italic", fontWeight: 600 }}>
                               ↳ Reason: Operator committed violation by stating prohibited claim "{matchedViolation.claim}".
                             </div>
                           )}
                           {matchedInquiry && (
-                            <div style={{ color: "#34D399", fontSize: "11.5px", marginTop: "4px", fontStyle: "italic" }}>
+                            <div style={{ color: "#059669", fontSize: "11.5px", marginTop: "4px", fontStyle: "italic", fontWeight: 600 }}>
                               ↳ Context Analysis: Customer asked about "{matchedInquiry.claim}". Operator responded below with legal compliance guidelines.
                             </div>
                           )}
