@@ -962,7 +962,7 @@ h1 {
 .demo-ticker-text {
   display: inline-block;
   white-space: nowrap;
-  animation: demoBannerTicker 45s linear infinite;
+  animation: demoBannerTicker 110s linear infinite;
 }
 
 .demo-ticker-text:hover {

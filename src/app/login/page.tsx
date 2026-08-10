@@ -9,19 +9,8 @@ export default function LoginPage() {
   const router = useRouter();
 
   useEffect(() => {
-    // If already logged in, skip login and go to app
-    const savedUser = localStorage.getItem("agent_platform_user");
-    if (savedUser) {
-      try {
-        JSON.parse(savedUser);
-        router.replace("/app");
-        return;
-      } catch {
-        localStorage.removeItem("agent_platform_user");
-      }
-    }
     setChecking(false);
-  }, [router]);
+  }, []);
 
   function handleLoginSuccess(userSession: any) {
     localStorage.setItem("agent_platform_user", JSON.stringify(userSession));
