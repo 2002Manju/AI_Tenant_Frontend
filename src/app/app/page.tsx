@@ -36,8 +36,8 @@ export default function AppPage() {
   function handleLogout() {
     setUser(null);
     localStorage.removeItem("agent_platform_user");
-    // Redirect to landing page on logout
-    router.push("/");
+    // Redirect to login page on logout
+    router.replace("/login");
   }
 
   if (loading) {

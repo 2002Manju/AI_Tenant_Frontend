@@ -50,17 +50,19 @@ export function AgentA4Sync({ tenantId = "apex-financial", tenantName = "Apex Fi
   }
 
   return (
-    <div style={{ padding: "24px", maxWidth: "900px", margin: "0 auto" }}>
+    <div style={{ padding: "16px 0", maxWidth: "100%", margin: "0 auto", boxSizing: "border-box" }}>
       <div style={{
         background: "rgba(18, 22, 32, 0.85)",
         backdropFilter: "blur(20px)",
         border: "1px solid rgba(255, 255, 255, 0.1)",
         borderRadius: "16px",
-        padding: "24px",
-        boxShadow: "0 20px 40px rgba(0,0,0,0.5)"
+        padding: "16px",
+        boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
+        boxSizing: "border-box",
+        width: "100%"
       }}>
         {/* Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "10px", marginBottom: "20px" }}>
           <div>
             <span style={{
               background: "rgba(168, 85, 247, 0.15)",
@@ -73,22 +75,22 @@ export function AgentA4Sync({ tenantId = "apex-financial", tenantName = "Apex Fi
             }}>
               AGENT A4 — AUDIENCE-SYNC
             </span>
-            <h2 style={{ color: "#F8FAFC", margin: "8px 0 0 0", fontSize: "20px", fontWeight: 700 }}>
+            <h2 style={{ color: "#F8FAFC", margin: "8px 0 0 0", fontSize: "18px", fontWeight: 700, lineHeight: 1.3 }}>
               Ad Platform Sync & Client-Side SHA-256 Privacy Hashing
             </h2>
           </div>
-          <span style={{ color: "#94A3B8", fontSize: "13px" }}>Tenant: <strong style={{ color: "#38BDF8" }}>{tenantName}</strong></span>
+          <span style={{ color: "#94A3B8", fontSize: "12.5px" }}>Tenant: <strong style={{ color: "#38BDF8" }}>{tenantName}</strong></span>
         </div>
 
         {/* Input Controls */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px", marginBottom: "20px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "14px", marginBottom: "20px" }}>
           <div>
             <label style={{ display: "block", color: "#94A3B8", fontSize: "12.5px", marginBottom: "4px" }}>Lead Name</label>
             <input
               type="text"
               value={leadName}
               onChange={(e) => setLeadName(e.target.value)}
-              style={{ width: "100%", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px 12px", borderRadius: "8px", fontSize: "13px" }}
+              style={{ width: "100%", boxSizing: "border-box", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px 12px", borderRadius: "8px", fontSize: "13px" }}
             />
           </div>
 
@@ -98,7 +100,7 @@ export function AgentA4Sync({ tenantId = "apex-financial", tenantName = "Apex Fi
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              style={{ width: "100%", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px 12px", borderRadius: "8px", fontSize: "13px" }}
+              style={{ width: "100%", boxSizing: "border-box", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px 12px", borderRadius: "8px", fontSize: "13px" }}
             />
           </div>
 
@@ -108,21 +110,21 @@ export function AgentA4Sync({ tenantId = "apex-financial", tenantName = "Apex Fi
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              style={{ width: "100%", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px 12px", borderRadius: "8px", fontSize: "13px" }}
+              style={{ width: "100%", boxSizing: "border-box", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px 12px", borderRadius: "8px", fontSize: "13px" }}
             />
           </div>
 
           <div>
             <label style={{ display: "block", color: "#94A3B8", fontSize: "12.5px", marginBottom: "4px" }}>Outcome Event & Value ($)</label>
-            <div style={{ display: "flex", gap: "8px" }}>
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <select
                 value={outcome}
                 onChange={(e) => setOutcome(e.target.value)}
-                style={{ flex: 1, background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px", borderRadius: "8px", fontSize: "13px" }}
+                style={{ flex: 1, minWidth: "120px", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px 10px", borderRadius: "8px", fontSize: "12.5px" }}
               >
                 <option value="CLOSED_SALE">CLOSED_SALE (Purchase)</option>
-                <option value="QUALIFIED_DEMO">QUALIFIED_DEMO (Schedule)</option>
-                <option value="HOT_LEAD">HOT_LEAD (Lead)</option>
+                <option value="QUALIFIED_LEAD">QUALIFIED_LEAD</option>
+                <option value="DISQUALIFIED">DISQUALIFIED (Suppressed)</option>
               </select>
               <input
                 type="number"

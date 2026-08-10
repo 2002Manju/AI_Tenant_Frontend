@@ -9,18 +9,24 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    // If user is already logged in, skip landing and go straight to the dashboard
-    const savedUser = localStorage.getItem("agent_platform_user");
-    if (savedUser) {
-      try {
-        JSON.parse(savedUser); // validate JSON
-        router.replace("/app");
-        return;
-      } catch {
-        localStorage.removeItem("agent_platform_user");
+    try {
+      if (typeof window !== "undefined") {
+        const savedUser = window.localStorage.getItem("agent_platform_user");
+        if (savedUser) {
+          try {
+            JSON.parse(savedUser);
+            router.replace("/app");
+            return;
+          } catch {
+            window.localStorage.removeItem("agent_platform_user");
+          }
+        }
       }
+    } catch (e) {
+      console.warn("Storage access restricted:", e);
+    } finally {
+      setChecking(false);
     }
-    setChecking(false);
   }, [router]);
 
   // Brief loading flash while checking session

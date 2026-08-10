@@ -106,32 +106,58 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
       left: 0,
       right: 0,
       bottom: 0,
-      background: "rgba(0, 0, 0, 0.85)",
+      background: "rgba(15, 23, 42, 0.75)",
       backdropFilter: "blur(12px)",
+      WebkitBackdropFilter: "blur(12px)",
       zIndex: 9999,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      padding: "20px"
+      padding: "16px"
     }}>
-      <div style={{
-        background: "rgba(18, 22, 32, 0.95)",
-        border: "1px solid rgba(56, 189, 248, 0.3)",
-        borderRadius: "20px",
-        maxWidth: "920px",
-        width: "100%",
-        boxShadow: "0 25px 60px rgba(0, 0, 0, 0.8)",
-        overflow: "hidden"
-      }}>
+      <style>{`
+        .tut-card {
+          background: var(--bg-card, #FFFFFF);
+          border: 1px solid var(--bg-card-border, #E2E8F0);
+          color: var(--text-main, #0F172A);
+          border-radius: 20px;
+          max-width: 920px;
+          width: 100%;
+          max-height: 90vh;
+          box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+        }
+        .tut-header {
+          background: var(--sidebar-bg, #F8FAFC);
+          padding: 16px 20px;
+          border-bottom: 1px solid var(--bg-card-border, #E2E8F0);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: sticky;
+          top: 0;
+          z-index: 10;
+        }
+        .tut-body {
+          padding: 24px;
+          display: grid;
+          grid-template-columns: 1.1fr 1fr;
+          gap: 24px;
+        }
+        @media (max-width: 768px) {
+          .tut-body {
+            grid-template-columns: 1fr !important;
+            padding: 16px !important;
+            gap: 16px !important;
+          }
+        }
+      `}</style>
+
+      <div className="tut-card">
         {/* Modal Header */}
-        <div style={{
-          background: "rgba(13, 16, 23, 0.95)",
-          padding: "16px 24px",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}>
+        <div className="tut-header">
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <span style={{
               background: "linear-gradient(135deg, #0EA5E9, #6366F1)",
@@ -142,28 +168,32 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
               fontWeight: 800,
               letterSpacing: "0.08em"
             }}>
-              🎓 FIRST-TIME TUTORIAL & LIVE VIDEO DEMO ({activeStep + 1}/{steps.length})
+              🎓 TUTORIAL ({activeStep + 1}/{steps.length})
             </span>
           </div>
           <button
             onClick={onClose}
             style={{
-              background: "rgba(255, 255, 255, 0.08)",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
-              color: "#94A3B8",
+              background: "rgba(100, 116, 139, 0.12)",
+              border: "1px solid var(--bg-card-border, #CBD5E1)",
+              color: "var(--text-muted, #64748B)",
               borderRadius: "50%",
               width: "32px",
               height: "32px",
               cursor: "pointer",
-              fontWeight: 700
+              fontWeight: 700,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center"
             }}
+            aria-label="Close tutorial modal"
           >
             ✕
           </button>
         </div>
 
         {/* Modal Body */}
-        <div style={{ padding: "24px", display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: "24px" }}>
+        <div className="tut-body">
           {/* Left Column: Live Animated Video Player */}
           <div>
             <AnimatedVideoPlayer stepId={step.id} stepTitle={step.badge} />
@@ -178,7 +208,7 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
                     width: idx === activeStep ? "24px" : "8px",
                     height: "8px",
                     borderRadius: "999px",
-                    background: idx === activeStep ? "#38BDF8" : "rgba(255, 255, 255, 0.2)",
+                    background: idx === activeStep ? "#0284C7" : "rgba(100, 116, 139, 0.3)",
                     border: "none",
                     cursor: "pointer",
                     transition: "all 0.3s ease"
@@ -192,8 +222,8 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div>
               <span style={{
-                background: "rgba(56, 189, 248, 0.15)",
-                color: "#38BDF8",
+                background: "rgba(2, 132, 199, 0.12)",
+                color: "#0284C7",
                 padding: "2px 8px",
                 borderRadius: "4px",
                 fontSize: "11px",
@@ -202,32 +232,32 @@ export function TutorialModal({ onClose }: TutorialModalProps) {
               }}>
                 {step.badge}
               </span>
-              <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "8px 0", color: "#F8FAFC" }}>
+              <h3 style={{ fontSize: "18px", fontWeight: 700, margin: "8px 0", color: "var(--text-main, #0F172A)" }}>
                 {step.title}
               </h3>
-              <p style={{ color: "#94A3B8", fontSize: "13px", lineHeight: "1.6", marginBottom: "16px" }}>
+              <p style={{ color: "var(--text-muted, #64748B)", fontSize: "13px", lineHeight: "1.6", marginBottom: "16px" }}>
                 {step.description}
               </p>
 
-              <h4 style={{ color: "#38BDF8", fontSize: "12.5px", margin: "0 0 8px 0" }}>⚡ Key Features & Business Impact:</h4>
+              <h4 style={{ color: "#0284C7", fontSize: "12.5px", margin: "0 0 8px 0" }}>⚡ Key Features & Business Impact:</h4>
               <ul style={{ listStyleType: "none", padding: 0, margin: 0 }}>
                 {step.highlights.map((h, i) => (
-                  <li key={i} style={{ color: "#E2E8F0", fontSize: "12px", marginBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ color: "#34D399", fontWeight: 800 }}>✓</span> {h}
+                  <li key={i} style={{ color: "var(--text-main, #334155)", fontSize: "12px", marginBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
+                    <span style={{ color: "#059669", fontWeight: 800 }}>✓</span> {h}
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Next / Previous Controls */}
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "20px", paddingTop: "16px", borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "20px", paddingTop: "16px", borderTop: "1px solid var(--bg-card-border, #E2E8F0)" }}>
               <button
                 onClick={() => setActiveStep(Math.max(0, activeStep - 1))}
                 disabled={activeStep === 0}
                 style={{
-                  background: "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.15)",
-                  color: activeStep === 0 ? "#64748B" : "#FFF",
+                  background: "var(--bg-card, #FFFFFF)",
+                  border: "1px solid var(--bg-card-border, #CBD5E1)",
+                  color: activeStep === 0 ? "#94A3B8" : "var(--text-main, #0F172A)",
                   padding: "8px 16px",
                   borderRadius: "8px",
                   fontSize: "12.5px",
