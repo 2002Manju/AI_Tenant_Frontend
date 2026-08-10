@@ -59,17 +59,19 @@ export function AgentA5Network({ tenantId = "apex-financial", tenantName = "Apex
   }
 
   return (
-    <div style={{ padding: "24px", maxWidth: "900px", margin: "0 auto" }}>
+    <div style={{ padding: "16px 0", maxWidth: "100%", margin: "0 auto", boxSizing: "border-box" }}>
       <div style={{
         background: "rgba(18, 22, 32, 0.85)",
         backdropFilter: "blur(20px)",
         border: "1px solid rgba(255, 255, 255, 0.1)",
         borderRadius: "16px",
-        padding: "24px",
-        boxShadow: "0 20px 40px rgba(0,0,0,0.5)"
+        padding: "16px",
+        boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
+        boxSizing: "border-box",
+        width: "100%"
       }}>
         {/* Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "10px", marginBottom: "20px" }}>
           <div>
             <span style={{
               background: "rgba(14, 165, 233, 0.15)",
@@ -82,11 +84,11 @@ export function AgentA5Network({ tenantId = "apex-financial", tenantName = "Apex
             }}>
               AGENT A5 — NETWORK-VIEW
             </span>
-            <h2 style={{ color: "#F8FAFC", margin: "8px 0 0 0", fontSize: "20px", fontWeight: 700 }}>
+            <h2 style={{ color: "#F8FAFC", margin: "8px 0 0 0", fontSize: "18px", fontWeight: 700, lineHeight: 1.3 }}>
               Partner Distribution & Multi-Tenant Catalog Broadcast
             </h2>
           </div>
-          <span style={{ color: "#94A3B8", fontSize: "13px" }}>Tenant: <strong style={{ color: "#38BDF8" }}>{tenantName}</strong></span>
+          <span style={{ color: "#94A3B8", fontSize: "12.5px" }}>Tenant: <strong style={{ color: "#38BDF8" }}>{tenantName}</strong></span>
         </div>
 
         {/* Action 1: Catalog Broadcast */}
@@ -102,11 +104,14 @@ export function AgentA5Network({ tenantId = "apex-financial", tenantName = "Apex
               background: "linear-gradient(135deg, #0EA5E9, #0284C7)",
               color: "#fff",
               border: "none",
-              padding: "10px 18px",
+              padding: "10px 16px",
               borderRadius: "8px",
-              fontSize: "13px",
+              fontSize: "12.5px",
               fontWeight: 700,
-              cursor: "pointer"
+              cursor: "pointer",
+              maxWidth: "100%",
+              whiteSpace: "normal",
+              wordBreak: "break-word"
             }}
           >
             {loading ? "Broadcasting..." : "📡 Broadcast Catalog Truth to Partner Distribution Networks"}
@@ -122,27 +127,27 @@ export function AgentA5Network({ tenantId = "apex-financial", tenantName = "Apex
         {/* Action 2: Cross-Partner Dedupe */}
         <div style={{ background: "rgba(0,0,0,0.3)", padding: "16px", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.08)" }}>
           <h4 style={{ color: "#38BDF8", fontSize: "14px", margin: "0 0 8px 0" }}>🔗 Cross-Partner Submission Deduplication Index</h4>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px", marginBottom: "12px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "10px", marginBottom: "12px" }}>
             <input
               type="text"
               value={partnerId}
               onChange={(e) => setPartnerId(e.target.value)}
               placeholder="Partner ID"
-              style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px", borderRadius: "6px", fontSize: "12px" }}
+              style={{ width: "100%", boxSizing: "border-box", background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px", borderRadius: "6px", fontSize: "12px" }}
             />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Lead Email"
-              style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px", borderRadius: "6px", fontSize: "12px" }}
+              style={{ width: "100%", boxSizing: "border-box", background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px", borderRadius: "6px", fontSize: "12px" }}
             />
             <input
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Lead Phone"
-              style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px", borderRadius: "6px", fontSize: "12px" }}
+              style={{ width: "100%", boxSizing: "border-box", background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", padding: "8px", borderRadius: "6px", fontSize: "12px" }}
             />
           </div>
           <button

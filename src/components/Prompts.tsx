@@ -58,16 +58,16 @@ Security Rules:
 
       <div className="two-column">
         {/* Screen 6: Prompt Editor & Live System Prompt */}
-        <section className="panel">
-          <div className="panel-title">
+        <section className="panel" style={{ width: "100%", boxSizing: "border-box" }}>
+          <div className="panel-title" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px", marginBottom: "16px" }}>
             <div>
               <p className="eyebrow">SCREEN 6 · SYSTEM PROMPT TEMPLATE</p>
-              <h2>Live Agent System Prompt ({activeVersion})</h2>
+              <h2 style={{ fontSize: "16px", fontWeight: 700, margin: "4px 0 0 0" }}>Live Agent System Prompt ({activeVersion})</h2>
             </div>
             <select
               value={selectedAgent}
               onChange={(e) => setSelectedAgent(e.target.value)}
-              style={{ padding: "6px 12px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "white", fontSize: "12px" }}
+              style={{ padding: "8px 12px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.2)", borderRadius: "8px", color: "white", fontSize: "13px", fontWeight: 600, width: "100%", maxWidth: "240px", boxSizing: "border-box" }}
             >
               <option value="call_assist">A1: CALL-ASSIST</option>
               <option value="call_intel">A2: CALL-INTEL</option>
@@ -79,7 +79,7 @@ Security Rules:
             rows={10}
             value={promptText}
             onChange={(e) => setPromptText(e.target.value)}
-            style={{ width: "100%", padding: "14px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "10px", color: "#38BDF8", fontFamily: "monospace", fontSize: "12.5px", marginBottom: "16px" }}
+            style={{ width: "100%", boxSizing: "border-box", padding: "14px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "10px", color: "#38BDF8", fontFamily: "monospace", fontSize: "12.5px", marginBottom: "16px" }}
           />
 
           <div style={{ display: "flex", justifyContent: "flex-end" }}>

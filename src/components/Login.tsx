@@ -260,11 +260,11 @@ export function Login({ onLoginSuccess }: LoginProps) {
                   e.target.style.boxShadow = "none";
                 }}
               >
-                <option value="platform_admin">👑 Platform Administrator (Global Admin)</option>
-                <option value="tenant_admin">🏢 Tenant Administrator (Apex Financial)</option>
-                <option value="manager">🏪 Unit Manager (Apex Branch 1)</option>
-                <option value="reviewer">🔍 Compliance Reviewer (Audit Queue)</option>
-                <option value="operator">🎧 Sales Operator (Live Call Assist)</option>
+                <option value="platform_admin">👑 Platform Admin (Global)</option>
+                <option value="tenant_admin">🏢 Tenant Admin (Apex)</option>
+                <option value="manager">🏪 Unit Manager (Branch 1)</option>
+                <option value="reviewer">🔍 Compliance Reviewer</option>
+                <option value="operator">🎧 Sales Operator (Live Assist)</option>
               </select>
               {/* Chevron Down Arrow */}
               <div style={{ position: "absolute", right: "14px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none", color: "#64748B", fontSize: "12px" }}>

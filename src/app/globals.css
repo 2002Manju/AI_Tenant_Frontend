@@ -537,3 +537,438 @@ h1 {
     padding: 16px;
   }
 }
+
+/* ==========================================================================
+   LANDING PAGE HEADER RESPONSIVE STYLES
+   ========================================================================== */
+.lp-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lp-nav-inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .lp-nav-inner {
+    padding: 0 16px;
+    height: 64px;
+  }
+}
+
+.lp-logo-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.lp-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+/* Hide logo subtitle and badge on small mobile screens to prevent header overcrowding */
+@media (max-width: 540px) {
+  .lp-logo-sub {
+    display: none;
+  }
+  .lp-badge {
+    display: none;
+  }
+}
+
+.lp-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid #E2E8F0;
+  padding: 4px 8px;
+  border-radius: 99px;
+}
+
+.lp-desktop-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lp-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: rgba(248, 250, 252, 0.9);
+  color: #0F172A;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lp-mobile-toggle:hover {
+  background: #EFF6FF;
+  color: #0284C7;
+  border-color: #BAE6FD;
+}
+
+/* Media query for hiding desktop nav & showing hamburger on mobile/tablet */
+@media (max-width: 960px) {
+  .lp-desktop-nav {
+    display: none !important;
+  }
+  .lp-desktop-actions {
+    display: none !important;
+  }
+  .lp-mobile-toggle {
+    display: flex !important;
+  }
+}
+
+/* Mobile Dropdown Menu */
+.lp-mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid #E2E8F0;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: lpMobileMenuSlideDown 0.25s ease-out forwards;
+}
+
+@keyframes lpMobileMenuSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lp-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #334155;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lp-mobile-link:hover, .lp-mobile-link:active {
+  background: #EFF6FF;
+  color: #0284C7;
+}
+
+.lp-mobile-divider {
+  border: none;
+  border-top: 1px solid #F1F5F9;
+  margin: 8px 0;
+}
+
+.lp-mobile-demo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #0F172A;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.lp-mobile-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+  text-align: center;
+}
+
+/* Feature Sections Mobile Layout (Stack Text + Full-Width Screenshots) */
+.lp-feature-grid {
+  display: flex;
+  align-items: center;
+  gap: 52px;
+}
+
+.lp-feature-grid-reverse {
+  display: flex;
+  align-items: center;
+  gap: 52px;
+  flex-direction: row-reverse;
+}
+
+.lp-wizard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.lp-img-container {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.lp-img-container img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .lp-feature-grid,
+  .lp-feature-grid-reverse {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+  .lp-wizard-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .lp-img-container {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Dashboard Responsive Layout & Mobile Drawer */
+.db-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 42px);
+  position: relative;
+}
+
+.db-sidebar {
+  background: var(--bg-card, #FFFFFF);
+  border-right: 1px solid var(--bg-card-border, #E2E8F0);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease;
+  z-index: 100;
+}
+
+.db-topbar {
+  background: var(--bg-card, #FFFFFF);
+  border-bottom: 1px solid var(--bg-card-border, #E2E8F0);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.db-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--bg-card-border, #CBD5E1);
+  background: var(--bg-card, #FFFFFF);
+  color: var(--text-main, #0F172A);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.db-main-content {
+  padding: 24px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.db-mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .db-mobile-only {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .db-layout {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .db-mobile-toggle {
+    display: flex !important;
+  }
+
+  .db-sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px !important;
+    z-index: 1000 !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transform: translateX(-100%);
+    overflow-y: auto;
+  }
+
+  .db-sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  .db-main-content {
+    padding: 16px 12px !important;
+  }
+
+  .db-topbar {
+    flex-wrap: nowrap !important;
+    padding: 10px 12px !important;
+  }
+
+  .db-topbar-actions {
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+
+  .db-desktop-only {
+    display: none !important;
+  }
+
+  .db-user-text {
+    display: none !important;
+  }
+}
+
+@media (max-width: 580px) {
+  .db-breadcrumb {
+    display: none !important;
+  }
+  .db-brand-text {
+    display: none !important;
+  }
+}
+
+
+
+.db-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .db-metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .db-main-content {
+    padding: 12px 6px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .two-column {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .db-metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── DEMO BANNER MARQUEE TICKER ANIMATION ── */
+@keyframes demoBannerTicker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.demo-ticker-container {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.demo-ticker-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: demoBannerTicker 45s linear infinite;
+}
+
+.demo-ticker-text:hover {
+  animation-play-state: paused;
+}
+
+
+
+

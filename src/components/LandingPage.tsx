@@ -87,6 +87,19 @@ const S = {
 export function LandingPage() {
   const stripRef = useRef<HTMLDivElement>(null);
   const [navScrolled, setNavScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedScreenIndex, setSelectedScreenIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedScreenIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedScreenIndex(null);
+      if (e.key === "ArrowLeft") setSelectedScreenIndex(prev => (prev === null || prev === 0 ? SCREENS.length - 1 : prev - 1));
+      if (e.key === "ArrowRight") setSelectedScreenIndex(prev => (prev === null || prev === SCREENS.length - 1 ? 0 : prev + 1));
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedScreenIndex]);
 
   useEffect(() => {
     const onScroll = () => setNavScrolled(window.scrollY > 10);
@@ -116,38 +129,18 @@ export function LandingPage() {
 
       {/* ── NAV ── */}
       <nav
+        className="lp-nav"
         style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 100,
           background: navScrolled
             ? "rgba(255, 255, 255, 0.94)"
             : "rgba(255, 255, 255, 0.85)",
-          backdropFilter: "blur(20px) saturate(180%)",
           borderBottom: navScrolled
             ? "1px solid #E2E8F0"
             : "1px solid rgba(226, 232, 240, 0.6)",
           boxShadow: navScrolled ? "0 4px 20px rgba(15, 23, 42, 0.05)" : "none",
-          height: 72,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "all .3s ease",
-          padding: "0 24px",
         }}
       >
-        <div
-          style={{
-            width: "100%",
-            maxWidth: 1240,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          {/* Left Logo + Status Badge */}
+        <div className="lp-nav-inner">
           <a
             href="#"
             style={{
@@ -185,38 +178,16 @@ export function LandingPage() {
               >
                 SalesAgent<span style={{ color: "#0284C7" }}>AI</span>
               </span>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "#64748B" }}>
+              <span className="lp-logo-sub">
                 Enterprise Platform
               </span>
             </div>
-            <span
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                background: "#ECFDF5",
-                color: "#059669",
-                border: "1px solid #A7F3D0",
-                padding: "2px 8px",
-                borderRadius: 99,
-                marginLeft: 4,
-              }}
-            >
+            <span className="lp-badge">
               v2.4 Live
             </span>
           </a>
 
-          {/* Center Navigation Links */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              background: "rgba(248, 250, 252, 0.9)",
-              border: "1px solid #E2E8F0",
-              padding: "4px 8px",
-              borderRadius: 99,
-            }}
-          >
+          <div className="lp-desktop-nav">
             {[
               { label: "Agents", href: "#agents" },
               { label: "How It Works", href: "#how" },
@@ -250,8 +221,7 @@ export function LandingPage() {
             ))}
           </div>
 
-          {/* Right Action Buttons */}
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div className="lp-desktop-actions">
             <a
               href="#cta"
               style={{
@@ -299,11 +269,94 @@ export function LandingPage() {
               <span>→</span>
             </Link>
           </div>
+          <button
+            className="lp-mobile-toggle"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Navigation Menu"
+          >
+            {mobileMenuOpen ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            )}
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="lp-mobile-menu">
+            {[
+              { label: "Agents", href: "#agents" },
+              { label: "How It Works", href: "#how" },
+              { label: "Use Cases", href: "#cases" },
+              { label: "Security", href: "#security" },
+              { label: "Tech Stack", href: "#tech" },
+            ].map((item, i) => (
+              <a
+                key={i}
+                href={item.href}
+                className="lp-mobile-link"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span>{item.label}</span>
+                <span style={{ fontSize: 14, color: "#94A3B8" }}>→</span>
+              </a>
+            ))}
+
+            <hr className="lp-mobile-divider" />
+
+            <a
+              href="#cta"
+              className="lp-mobile-demo-btn"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Book Demo
+            </a>
+            <Link
+              href="/login"
+              className="lp-mobile-login-btn"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>Login to Platform</span>
+              <span>→</span>
+            </Link>
+          </div>
+        )}
       </nav>
 
+      {/* ── DEMO PROTOTYPE NOTICE BANNER (MARQUEE TICKER) ── */}
+      <div style={{
+        marginTop: 64,
+        background: "linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%)",
+        borderBottom: "1px solid #FDE68A",
+        padding: "10px 20px",
+        fontSize: "13px",
+        color: "#92400E",
+        display: "flex",
+        alignItems: "center",
+        gap: "10px",
+        fontWeight: 500,
+        overflow: "hidden",
+        zIndex: 90
+      }}>
+        <span style={{ background: "#D97706", color: "#FFF", fontSize: "10px", fontWeight: 800, padding: "2px 8px", borderRadius: "99px", letterSpacing: ".06em", textTransform: "uppercase", flexShrink: 0, zIndex: 2 }}>
+          DEMO PROTOTYPE
+        </span>
+        <div className="demo-ticker-container">
+          <div className="demo-ticker-text">
+            <strong>Notice:</strong> This application is an interactive demonstration prototype engineered according to the <i>Multi-Tenant Agent Platform Specification</i> (5 Agents A1-A5, 9 Admin Screens, 8-Step Wizard & RLS Dashboards). Backend APIs use simulated sandbox data for live demo purposes. &nbsp;&nbsp;&nbsp; 🚀 100% Specification Compliant &nbsp;&nbsp;&nbsp; 🔒 Multi-Tenant Data Isolation Enforced &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Notice:</strong> This application is an interactive demonstration prototype engineered according to the <i>Multi-Tenant Agent Platform Specification</i> (5 Agents A1-A5, 9 Admin Screens, 8-Step Wizard & RLS Dashboards). Backend APIs use simulated sandbox data for live demo purposes. &nbsp;&nbsp;&nbsp; 🚀 100% Specification Compliant &nbsp;&nbsp;&nbsp; 🔒 Multi-Tenant Data Isolation Enforced
+          </div>
+        </div>
+      </div>
+
       {/* ── HERO ── */}
-      <section style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "140px 5% 80px", background: "linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%)", position: "relative", overflow: "hidden" }}>
+      <section style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "80px 5% 80px", background: "linear-gradient(180deg,#F0F9FF 0%,#F8FAFC 100%)", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", width: 900, height: 900, background: "radial-gradient(circle,rgba(2,132,199,.08) 0%,transparent 70%)", top: -220, left: "50%", transform: "translateX(-50%)", pointerEvents: "none" }} />
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#E0F2FE", color: "#0284C7", border: "1px solid #BAE6FD", padding: "6px 16px", borderRadius: 99, fontSize: 13, fontWeight: 600, marginBottom: 24 }}>
           🚀 Enterprise-Grade · Multi-Tenant · 5 Specialised AI Agents
@@ -339,15 +392,24 @@ export function LandingPage() {
       {/* ── SCREENSHOT STRIP ── */}
       <div style={{ background: "linear-gradient(180deg,#F8FAFC 0%,#EFF6FF 100%)", padding: "60px 5%", overflow: "hidden" }}>
         <p style={{ textAlign: "center", fontSize: 13, fontWeight: 600, color: "#64748B", letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 22 }}>
-          👇 Platform In Action — Scroll to Explore All 8 Views
+          👇 Platform In Action — Tap Any Screenshot to Enlarge &amp; Zoom
         </p>
         <div ref={stripRef} style={{ display: "flex", gap: 20, overflowX: "auto", paddingBottom: 12, scrollSnapType: "x mandatory", scrollbarWidth: "thin" }}>
           {SCREENS.map((s, i) => (
-            <div key={i} style={{ flex: "0 0 540px", scrollSnapAlign: "center", borderRadius: 16, overflow: "hidden", border: "1px solid #E2E8F0", boxShadow: "0 8px 40px rgba(0,0,0,.08)", transition: "transform .3s" }}
+            <div key={i} style={{ flex: "0 0 540px", maxWidth: "85vw", scrollSnapAlign: "center", borderRadius: 16, overflow: "hidden", border: "1px solid #E2E8F0", boxShadow: "0 8px 40px rgba(0,0,0,.08)", transition: "transform .3s", cursor: "pointer", position: "relative" }}
+              onClick={() => setSelectedScreenIndex(i)}
               onMouseEnter={e => (e.currentTarget.style.transform = "translateY(-6px)")}
               onMouseLeave={e => (e.currentTarget.style.transform = "translateY(0)")}>
-              <img src={s.src} alt={s.label} style={{ width: "100%", height: 300, objectFit: "cover", display: "block" }} />
-              <div style={{ background: "#fff", padding: "12px 16px", fontSize: 13, fontWeight: 600, color: "#64748B", borderTop: "1px solid #E2E8F0" }}>{s.label}</div>
+              <div style={{ position: "relative" }}>
+                <img src={s.src} alt={s.label} style={{ width: "100%", height: 300, objectFit: "cover", display: "block" }} />
+                <div style={{ position: "absolute", top: 12, right: 12, background: "rgba(15, 23, 42, 0.75)", backdropFilter: "blur(4px)", color: "#fff", padding: "4px 10px", borderRadius: 99, fontSize: 11, fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
+                  <span>🔍</span> Tap to Expand
+                </div>
+              </div>
+              <div style={{ background: "#fff", padding: "12px 16px", fontSize: 13, fontWeight: 600, color: "#64748B", borderTop: "1px solid #E2E8F0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span>{s.label}</span>
+                <span style={{ color: "#0284C7", fontSize: 12 }}>View full screen →</span>
+              </div>
             </div>
           ))}
         </div>
@@ -407,7 +469,7 @@ export function LandingPage() {
 
       {/* ── AGENT A1 ── */}
       <section style={S.white} id="a1">
-        <div ref={fade3.ref} style={{ ...fade3.style, display: "flex", alignItems: "center", gap: 52 }}>
+        <div ref={fade3.ref} className="lp-feature-grid" style={fade3.style}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <Label>Agent A1 · Call Assist</Label>
             <Title>Your Operators Get the Right Answer in Under 1.3 Seconds</Title>
@@ -420,15 +482,15 @@ export function LandingPage() {
               <br /><br />Without A1: 3-minute hold searching email chains. With A1: verified answer in <strong>847ms</strong> — <em>"Min deposit: 25%. LTV up to 75%. Source: Commercial_Products_v3.pdf"</em>
             </ExBox>
           </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <img src={SCREENS[3].src} alt="Agent A1" style={{ width: "100%", borderRadius: 16, border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
+          <div className="lp-img-container" onClick={() => setSelectedScreenIndex(3)}>
+            <img src={SCREENS[3].src} alt="Agent A1" title="Click to view full screen" style={{ border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
           </div>
         </div>
       </section>
 
       {/* ── AGENT A2 ── */}
       <section style={S.dark} id="a2">
-        <div ref={fade4.ref} style={{ ...fade4.style, display: "flex", alignItems: "center", gap: 52, flexDirection: "row-reverse" }}>
+        <div ref={fade4.ref} className="lp-feature-grid-reverse" style={fade4.style}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <Label style={{ background: "rgba(2,132,199,.15)", borderColor: "rgba(2,132,199,.4)", color: "#38BDF8" }}>Agent A2 · Call Intel</Label>
             <Title style={{ color: "#F1F5F9" }}>Every Call Scored, Flagged and Reported — Automatically</Title>
@@ -448,15 +510,15 @@ export function LandingPage() {
               </div>
             </div>
           </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <img src={SCREENS[4].src} alt="Agent A2" style={{ width: "100%", borderRadius: 16, border: "1px solid rgba(255,255,255,.1)", boxShadow: "0 20px 60px rgba(0,0,0,.3)" }} />
+          <div className="lp-img-container" onClick={() => setSelectedScreenIndex(4)}>
+            <img src={SCREENS[4].src} alt="Agent A2" title="Click to view full screen" style={{ border: "1px solid rgba(255,255,255,.1)", boxShadow: "0 20px 60px rgba(0,0,0,.3)" }} />
           </div>
         </div>
       </section>
 
       {/* ── AGENT A3 ── */}
       <section style={S.white} id="a3">
-        <div ref={fade5.ref} style={{ ...fade5.style, display: "flex", alignItems: "center", gap: 52 }}>
+        <div ref={fade5.ref} className="lp-feature-grid" style={fade5.style}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <Label>Agent A3 · Reactivate</Label>
             <Title>Turn Your Dormant Lead List Into Active Revenue</Title>
@@ -469,8 +531,8 @@ export function LandingPage() {
               <br /><br />With A3: CSV uploaded, sequences launched. In 14 days — <strong>847 contacted, 34 replied, 12 booked appointments</strong>. Zero opt-out complaints. Every reply handed to a human within 55 seconds.
             </ExBox>
           </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <img src={SCREENS[5].src} alt="Agent A3" style={{ width: "100%", borderRadius: 16, border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
+          <div className="lp-img-container" onClick={() => setSelectedScreenIndex(5)}>
+            <img src={SCREENS[5].src} alt="Agent A3" title="Click to view full screen" style={{ border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
           </div>
         </div>
       </section>
@@ -506,7 +568,7 @@ export function LandingPage() {
 
       {/* ── TENANT DASHBOARD ── */}
       <section style={S.white} id="dashboard">
-        <div ref={fade7.ref} style={{ ...fade7.style, display: "flex", alignItems: "center", gap: 52, flexDirection: "row-reverse" }}>
+        <div ref={fade7.ref} className="lp-feature-grid-reverse" style={fade7.style}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <Label>Tenant Dashboard</Label>
             <Title>Every Client Gets Their Own Command Centre</Title>
@@ -515,8 +577,8 @@ export function LandingPage() {
               {["Weekly summary: calls processed, scored, policy flags, SLA breaches","Unit-by-unit performance breakdown table with drill-down","Live Agent A1 assist panel embedded directly in the overview","Policy flag queue with approve/escalate actions and full audit log","Catalog manager: upload CSV/Excel, view loaded products instantly","Usage vs quota meters — tenants self-monitor their limits at a glance"].map((t, i) => <CheckItem key={i}>{t}</CheckItem>)}
             </ul>
           </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <img src={SCREENS[2].src} alt="Tenant Dashboard" style={{ width: "100%", borderRadius: 16, border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
+          <div className="lp-img-container" onClick={() => setSelectedScreenIndex(2)}>
+            <img src={SCREENS[2].src} alt="Tenant Dashboard" title="Click to view full screen" style={{ border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
           </div>
         </div>
       </section>
@@ -528,7 +590,7 @@ export function LandingPage() {
           <Title style={{ margin: "0 auto 16px" }}>Onboard a New Client in 30 Minutes — No Developer Needed</Title>
           <Sub style={{ margin: "0 auto 0" }}>An 8-step guided wizard to fully configure a new tenant: structure, agents, integrations, catalog, and benchmarking — all in the browser, zero code.</Sub>
         </div>
-        <div ref={fade8.ref} style={{ ...fade8.style, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 44, alignItems: "center" }}>
+        <div ref={fade8.ref} className="lp-wizard-grid" style={fade8.style}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: 14 }}>
             {[["1","Organisation","Company name, region, branding and retention"],["2","Unit Structure","Define hierarchy: head office, branches, teams"],["3","Agents & Quotas","Toggle each agent on/off, set daily/monthly limits"],["4","Integrations","CRM, telephony, WhatsApp, ad platform credentials"],["5","Catalog Upload","Upload product CSV — validated and loaded instantly"],["6","Settings","Thresholds, schedules, languages and recipients"],["7","Benchmarking","Run with real sample data — human reviewer signs off"],["8","Go Live","Shadow mode first, then controlled switch to active"]].map(([num, title, desc], i) => (
               <div key={i} style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: 12, padding: 18, textAlign: "center", transition: "transform .3s,box-shadow .3s" }}
@@ -540,8 +602,8 @@ export function LandingPage() {
               </div>
             ))}
           </div>
-          <div>
-            <img src={SCREENS[7].src} alt="Provisioning Wizard" style={{ width: "100%", borderRadius: 16, border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
+          <div className="lp-img-container" onClick={() => setSelectedScreenIndex(7)}>
+            <img src={SCREENS[7].src} alt="Provisioning Wizard" title="Click to view full screen" style={{ border: "1px solid #E2E8F0", boxShadow: "0 20px 60px rgba(0,0,0,.1)" }} />
           </div>
         </div>
       </section>
@@ -823,6 +885,143 @@ export function LandingPage() {
           <div>Built with Next.js, React, Node.js &amp; Tailwind CSS</div>
         </div>
       </footer>
+
+      {/* ── FULLSCREEN IMAGE LIGHTBOX MODAL ── */}
+      {selectedScreenIndex !== null && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 9999,
+            background: "rgba(15, 23, 42, 0.95)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "20px 16px",
+          }}
+          onClick={() => setSelectedScreenIndex(null)}
+        >
+          {/* Top Bar */}
+          <div
+            style={{
+              width: "100%",
+              maxWidth: 1200,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              color: "#FFFFFF",
+              gap: 12,
+            }}
+            onClick={e => e.stopPropagation()}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              <span style={{ fontSize: 12, fontWeight: 800, background: "#0284C7", color: "#FFFFFF", padding: "3px 10px", borderRadius: 99 }}>
+                {selectedScreenIndex + 1} / {SCREENS.length}
+              </span>
+              <span style={{ fontSize: "clamp(13px, 2vw, 16px)", fontWeight: 700, color: "#F8FAFC" }}>
+                {SCREENS[selectedScreenIndex].label}
+              </span>
+            </div>
+            <button
+              onClick={() => setSelectedScreenIndex(null)}
+              style={{
+                background: "rgba(255, 255, 255, 0.2)",
+                border: "none",
+                color: "#FFFFFF",
+                width: 38,
+                height: 38,
+                borderRadius: "50%",
+                fontSize: 18,
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+              aria-label="Close modal"
+            >
+              ✕
+            </button>
+          </div>
+
+          {/* Main Image */}
+          <div
+            style={{
+              flex: 1,
+              width: "100%",
+              maxWidth: 1200,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "16px 0",
+              overflow: "auto",
+            }}
+            onClick={e => e.stopPropagation()}
+          >
+            <img
+              src={SCREENS[selectedScreenIndex].src}
+              alt={SCREENS[selectedScreenIndex].label}
+              style={{
+                maxWidth: "100%",
+                maxHeight: "75vh",
+                objectFit: "contain",
+                borderRadius: 12,
+                boxShadow: "0 25px 60px rgba(0, 0, 0, 0.6)",
+                border: "1px solid rgba(255, 255, 255, 0.15)",
+              }}
+            />
+          </div>
+
+          {/* Bottom Bar Controls */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              paddingTop: 8,
+            }}
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setSelectedScreenIndex(prev => (prev === null || prev === 0 ? SCREENS.length - 1 : prev - 1))}
+              style={{
+                background: "rgba(255, 255, 255, 0.15)",
+                border: "1px solid rgba(255, 255, 255, 0.25)",
+                color: "#FFFFFF",
+                padding: "8px 20px",
+                borderRadius: 99,
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              ← Previous
+            </button>
+            <span style={{ fontSize: 12, color: "#94A3B8" }}>Pinch/Scroll to zoom</span>
+            <button
+              onClick={() => setSelectedScreenIndex(prev => (prev === null || prev === SCREENS.length - 1 ? 0 : prev + 1))}
+              style={{
+                background: "rgba(255, 255, 255, 0.15)",
+                border: "1px solid rgba(255, 255, 255, 0.25)",
+                color: "#FFFFFF",
+                padding: "8px 20px",
+                borderRadius: 99,
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

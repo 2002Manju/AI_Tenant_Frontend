@@ -255,22 +255,23 @@ export function Catalog({ tenants }: CatalogProps) {
   return (
     <div style={{ padding: "0 0 32px 0" }}>
       {/* Top Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "14px", marginBottom: "24px" }}>
         <div>
           <span style={{ fontSize: "11px", fontWeight: "700", color: "#0284C7", letterSpacing: "0.12em", textTransform: "uppercase" }}>
             MAIN WORKSPACE · CATALOG & DOCUMENT MANAGER
           </span>
-          <h1 style={{ fontSize: "24px", fontWeight: "800", marginTop: "2px", color: "var(--text-main)" }}>
+          <h1 style={{ fontSize: "22px", fontWeight: "800", marginTop: "2px", color: "var(--text-main)", lineHeight: 1.3 }}>
             Catalog Documents & A1 Ingestion
           </h1>
         </div>
 
-        <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap", width: "100%", maxWidth: "450px" }}>
           {/* Tenant Selector */}
           <select
             value={selectedTenantId}
             onChange={(e) => setSelectedTenantId(e.target.value)}
             style={{
+              flex: 1, minWidth: "180px",
               padding: "10px 14px", background: "var(--bg-card)", border: "1px solid var(--bg-card-border)",
               borderRadius: "8px", color: "var(--text-main)", fontSize: "13px", outline: "none"
             }}
@@ -288,6 +289,7 @@ export function Catalog({ tenants }: CatalogProps) {
               setShowUploadModal(true);
             }}
             className="primary-button"
+            style={{ padding: "10px 16px", whiteSpace: "nowrap" }}
           >
             + Upload Catalog Document
           </button>
@@ -295,24 +297,24 @@ export function Catalog({ tenants }: CatalogProps) {
       </div>
 
       {/* Scope Card */}
-      <div style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "14px", padding: "20px", marginBottom: "24px", display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 4px 14px rgba(0,0,0,0.03)" }}>
+      <div style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "14px", padding: "16px 20px", marginBottom: "24px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", boxShadow: "0 4px 14px rgba(0,0,0,0.03)" }}>
         <div>
           <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Active Tenant Scope</span>
           <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "2px", color: "#0284C7" }}>
             {selectedTenant?.name || "Select a Tenant"}
           </h2>
-          <small style={{ color: "var(--text-muted)", fontSize: "12px" }}>
+          <small style={{ color: "var(--text-muted)", fontSize: "12px", wordBreak: "break-all" }}>
             Registration No: {selectedTenant?.registrationNumber || "None"} · Storage Path: supabase://catalog_documents/{selectedTenant?.slug || "scope"}/
           </small>
         </div>
-        <div style={{ textAlign: "right" }}>
+        <div>
           <strong style={{ fontSize: "24px", color: "#059669", display: "block" }}>{documents.length}</strong>
           <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>Indexed Documents</span>
         </div>
       </div>
 
       {/* Document List */}
-      <div style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "16px", padding: "24px", boxShadow: "0 4px 14px rgba(0,0,0,0.03)" }}>
+      <div style={{ background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "16px", padding: "16px", boxShadow: "0 4px 14px rgba(0,0,0,0.03)", boxSizing: "border-box" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", flexWrap: "wrap", gap: "12px" }}>
           <div>
             <h3 style={{ fontSize: "16px", fontWeight: "700", color: "var(--text-main)", margin: 0 }}>Indexed Catalog Document Corpus</h3>
@@ -326,7 +328,7 @@ export function Catalog({ tenants }: CatalogProps) {
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{
               padding: "8px 14px", background: "var(--bg-card)", border: "1px solid var(--bg-card-border)",
-              borderRadius: "8px", color: "var(--text-main)", fontSize: "13px", outline: "none", width: "300px"
+              borderRadius: "8px", color: "var(--text-main)", fontSize: "13px", outline: "none", width: "100%", maxWidth: "300px", boxSizing: "border-box"
             }}
           />
         </div>
@@ -412,32 +414,32 @@ export function Catalog({ tenants }: CatalogProps) {
         return (
           <div style={{
             position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0,0,0,0.85)", backdropFilter: "blur(14px)",
+            background: "rgba(0,0,0,0.65)", backdropFilter: "blur(14px)",
             display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, padding: "20px"
           }}>
             <div style={{
-              background: "#121620", border: "1px solid rgba(56, 189, 248, 0.4)", borderRadius: "20px",
-              padding: "28px", width: "100%", maxWidth: "720px", boxShadow: "0 25px 60px rgba(0,0,0,0.85)",
-              maxHeight: "90vh", overflowY: "auto"
+              background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "20px",
+              padding: "24px", width: "100%", maxWidth: "720px", boxShadow: "var(--card-shadow)",
+              maxHeight: "90vh", overflowY: "auto", color: "var(--text-main)"
             }}>
               {/* Header */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "20px", borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: "16px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "20px", borderBottom: "1px solid var(--bg-card-border)", paddingBottom: "16px" }}>
                 <div>
                   <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "6px" }}>
-                    <span style={{ fontSize: "11px", color: "#38BDF8", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                    <span style={{ fontSize: "11px", color: "#0284C7", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
                       PRODUCT SPECIFICATION & CATALOG DETAILS
                     </span>
                     {viewDetailDoc.category && (
-                      <span style={{ fontSize: "10.5px", background: "rgba(56, 189, 248, 0.15)", color: "#38BDF8", padding: "2px 8px", borderRadius: "4px", fontWeight: 700 }}>
+                      <span style={{ fontSize: "10.5px", background: "rgba(2, 132, 199, 0.12)", color: "#0284C7", padding: "2px 8px", borderRadius: "4px", fontWeight: 700 }}>
                         {viewDetailDoc.category}
                       </span>
                     )}
                   </div>
-                  <h2 style={{ fontSize: "20px", color: "#F8FAFC", margin: 0, fontWeight: 800 }}>{viewDetailDoc.title}</h2>
+                  <h2 style={{ fontSize: "20px", color: "var(--text-main)", margin: 0, fontWeight: 800 }}>{viewDetailDoc.title}</h2>
                 </div>
                 <button
                   onClick={() => { setViewDetailDoc(null); setShowRawJson(false); }}
-                  style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#94A3B8", borderRadius: "50%", width: "32px", height: "32px", cursor: "pointer", fontWeight: 700 }}
+                  style={{ background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", color: "var(--text-muted)", borderRadius: "50%", width: "32px", height: "32px", cursor: "pointer", fontWeight: 700 }}
                 >
                   ✕
                 </button>
@@ -445,29 +447,29 @@ export function Catalog({ tenants }: CatalogProps) {
 
               {/* Stat Badges Grid */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px", marginBottom: "20px" }}>
-                <div style={{ background: "rgba(16, 185, 129, 0.1)", border: "1px solid rgba(16, 185, 129, 0.3)", padding: "14px", borderRadius: "12px" }}>
-                  <span style={{ fontSize: "11px", color: "#34D399", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
+                <div style={{ background: "rgba(5, 150, 105, 0.08)", border: "1px solid rgba(5, 150, 105, 0.25)", padding: "14px", borderRadius: "12px" }}>
+                  <span style={{ fontSize: "11px", color: "#059669", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
                     💵 Unit Pricing
                   </span>
-                  <h3 style={{ fontSize: "20px", color: "#34D399", margin: "4px 0 0 0", fontWeight: 800 }}>
+                  <h3 style={{ fontSize: "20px", color: "#059669", margin: "4px 0 0 0", fontWeight: 800 }}>
                     {parsed?.unit_price || parsed?.price || parsed?.license_fee || viewDetailDoc.price || "Available on Demand"}
                   </h3>
                 </div>
 
-                <div style={{ background: "rgba(56, 189, 248, 0.1)", border: "1px solid rgba(56, 189, 248, 0.3)", padding: "14px", borderRadius: "12px" }}>
-                  <span style={{ fontSize: "11px", color: "#38BDF8", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
+                <div style={{ background: "rgba(2, 132, 199, 0.08)", border: "1px solid rgba(2, 132, 199, 0.25)", padding: "14px", borderRadius: "12px" }}>
+                  <span style={{ fontSize: "11px", color: "#0284C7", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
                     🛡️ Warranty Coverage
                   </span>
-                  <h3 style={{ fontSize: "15px", color: "#38BDF8", margin: "4px 0 0 0", fontWeight: 700 }}>
+                  <h3 style={{ fontSize: "15px", color: "#0284C7", margin: "4px 0 0 0", fontWeight: 700 }}>
                     {parsed?.warranty_period || parsed?.warranty || viewDetailDoc.warranty || "Standard SLA Protection"}
                   </h3>
                 </div>
 
-                <div style={{ background: "rgba(251, 191, 36, 0.1)", border: "1px solid rgba(251, 191, 36, 0.3)", padding: "14px", borderRadius: "12px" }}>
-                  <span style={{ fontSize: "11px", color: "#FBBF24", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
+                <div style={{ background: "rgba(217, 119, 6, 0.08)", border: "1px solid rgba(217, 119, 6, 0.25)", padding: "14px", borderRadius: "12px" }}>
+                  <span style={{ fontSize: "11px", color: "#D97706", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
                     📜 Statutory Registration
                   </span>
-                  <h3 style={{ fontSize: "14px", color: "#FBBF24", margin: "4px 0 0 0", fontWeight: 700, fontFamily: "monospace" }}>
+                  <h3 style={{ fontSize: "14px", color: "#D97706", margin: "4px 0 0 0", fontWeight: 700, fontFamily: "monospace" }}>
                     {parsed?.registration_no || viewDetailDoc.registrationNumber || "REG-2026-1001"}
                   </h3>
                 </div>
@@ -478,19 +480,19 @@ export function Catalog({ tenants }: CatalogProps) {
                 <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                   {/* Detailed Parameters */}
                   {parsed ? (
-                    <div style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "14px", padding: "18px" }}>
-                      <h4 style={{ fontSize: "13px", color: "#38BDF8", margin: "0 0 12px 0", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "8px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                    <div style={{ background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", borderRadius: "14px", padding: "18px" }}>
+                      <h4 style={{ fontSize: "13px", color: "#0284C7", margin: "0 0 12px 0", borderBottom: "1px solid var(--bg-card-border)", paddingBottom: "8px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                         📋 Specification Parameters & Features
                       </h4>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
                         {Object.entries(parsed)
                           .filter(([key]) => !["summary", "description"].includes(key))
                           .map(([key, val]) => (
-                            <div key={key} style={{ background: "rgba(255,255,255,0.03)", padding: "10px 14px", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.04)" }}>
-                              <span style={{ fontSize: "11px", color: "#94A3B8", textTransform: "capitalize", display: "block" }}>
+                            <div key={key} style={{ background: "var(--bg-card)", padding: "10px 14px", borderRadius: "8px", border: "1px solid var(--bg-card-border)" }}>
+                              <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "capitalize", display: "block" }}>
                                 {key.replace(/_/g, " ")}
                               </span>
-                              <strong style={{ fontSize: "13px", color: "#F8FAFC", display: "block", marginTop: "2px" }}>
+                              <strong style={{ fontSize: "13px", color: "var(--text-main)", display: "block", marginTop: "2px" }}>
                                 {String(val)}
                               </strong>
                             </div>
@@ -500,29 +502,29 @@ export function Catalog({ tenants }: CatalogProps) {
                   ) : null}
 
                   {/* Product Overview Narrative */}
-                  <div style={{ background: "rgba(56, 189, 248, 0.05)", border: "1px solid rgba(56, 189, 248, 0.2)", borderRadius: "14px", padding: "18px" }}>
-                    <h4 style={{ fontSize: "12px", color: "#38BDF8", textTransform: "uppercase", fontWeight: 700, margin: "0 0 6px 0", letterSpacing: "0.05em" }}>
+                  <div style={{ background: "rgba(2, 132, 199, 0.06)", border: "1px solid rgba(2, 132, 199, 0.2)", borderRadius: "14px", padding: "18px" }}>
+                    <h4 style={{ fontSize: "12px", color: "#0284C7", textTransform: "uppercase", fontWeight: 700, margin: "0 0 6px 0", letterSpacing: "0.05em" }}>
                       📝 Executive Product Summary & Overview
                     </h4>
-                    <p style={{ fontSize: "13.5px", color: "#E2E8F0", margin: 0, lineHeight: "1.6" }}>
+                    <p style={{ fontSize: "13.5px", color: "var(--text-main)", margin: 0, lineHeight: "1.6" }}>
                       {parsed?.summary || parsed?.description || viewDetailDoc.content || "Full document catalog terms and vector indexing parameters ready for Agent A1 grounding."}
                     </p>
                   </div>
 
                   {/* Storage Path & Grounding Status */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(255,255,255,0.02)", padding: "10px 14px", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.05)", fontSize: "12px", color: "#94A3B8" }}>
-                    <span>Classification: <code style={{ color: "#38BDF8" }}>{viewDetailDoc.documentType}</code></span>
-                    <span>Path: <code style={{ color: "#64748B" }}>{viewDetailDoc.filePath}</code></span>
-                    <span style={{ color: "#34D399", fontWeight: 700 }}>● Active for Agent A1 RAG</span>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", background: "var(--bg-dark)", padding: "10px 14px", borderRadius: "8px", border: "1px solid var(--bg-card-border)", fontSize: "12px", color: "var(--text-muted)" }}>
+                    <span>Classification: <code style={{ color: "#0284C7" }}>{viewDetailDoc.documentType}</code></span>
+                    <span>Path: <code style={{ color: "var(--text-muted)", wordBreak: "break-all" }}>{viewDetailDoc.filePath}</code></span>
+                    <span style={{ color: "#059669", fontWeight: 700 }}>● Active for Agent A1 RAG</span>
                   </div>
                 </div>
               ) : (
                 /* Optional Raw Code View for Developers */
                 <div>
-                  <h4 style={{ color: "#38BDF8", fontSize: "13px", marginBottom: "8px" }}>⚙️ Raw Developer JSON / Code Vector:</h4>
+                  <h4 style={{ color: "#0284C7", fontSize: "13px", marginBottom: "8px" }}>⚙️ Raw Developer JSON / Code Vector:</h4>
                   <div style={{
-                    background: "#06080C", border: "1px solid rgba(255,255,255,0.1)", padding: "16px",
-                    borderRadius: "10px", color: "#34D399", fontSize: "12px", fontFamily: "monospace",
+                    background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", padding: "16px",
+                    borderRadius: "10px", color: "#059669", fontSize: "12px", fontFamily: "monospace",
                     maxHeight: "260px", overflowY: "auto", whiteSpace: "pre-wrap"
                   }}>
                     {viewDetailDoc.content}
@@ -531,10 +533,10 @@ export function Catalog({ tenants }: CatalogProps) {
               )}
 
               {/* Bottom Buttons */}
-              <div style={{ marginTop: "24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ marginTop: "24px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
                 <button
                   onClick={() => setShowRawJson(!showRawJson)}
-                  style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.15)", color: "#94A3B8", padding: "8px 14px", borderRadius: "8px", fontSize: "12px", cursor: "pointer" }}
+                  style={{ background: "transparent", border: "1px solid var(--bg-card-border)", color: "var(--text-muted)", padding: "8px 14px", borderRadius: "8px", fontSize: "12px", cursor: "pointer" }}
                 >
                   {showRawJson ? "👁️ Switch to Visual Friendly View" : "⚙️ View Raw Technical Code"}
                 </button>
@@ -555,14 +557,14 @@ export function Catalog({ tenants }: CatalogProps) {
       {showUploadModal && (
         <div style={{
           position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-          background: "rgba(0,0,0,0.85)", backdropFilter: "blur(12px)",
+          background: "rgba(0,0,0,0.65)", backdropFilter: "blur(12px)",
           display: "flex", alignItems: "center", justifyContent: "center", zIndex: 200, padding: "20px"
         }}>
           <form onSubmit={handleUploadSubmit} style={{
-            background: "#121620", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "20px",
-            padding: "32px", width: "100%", maxWidth: "540px"
+            background: "var(--bg-card)", border: "1px solid var(--bg-card-border)", borderRadius: "20px",
+            padding: "24px", width: "100%", maxWidth: "540px", color: "var(--text-main)", boxShadow: "var(--card-shadow)"
           }}>
-            <h2 style={{ fontSize: "20px", fontWeight: "800", marginBottom: "16px" }}>
+            <h2 style={{ fontSize: "20px", fontWeight: "800", marginBottom: "16px", color: "var(--text-main)" }}>
               Upload Catalog Document for Agent A1
             </h2>
 
@@ -573,24 +575,24 @@ export function Catalog({ tenants }: CatalogProps) {
             )}
 
             <div style={{ marginBottom: "16px" }}>
-              <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "6px" }}>Document Title *</label>
+              <label style={{ display: "block", fontSize: "12px", color: "var(--text-muted)", marginBottom: "6px" }}>Document Title *</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Standard Health Plan Pricing & Benefits 2026"
                 required
-                style={{ width: "100%", padding: "10px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", color: "white" }}
+                style={{ width: "100%", padding: "10px", background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", borderRadius: "8px", color: "var(--text-main)" }}
               />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "16px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "16px", marginBottom: "16px" }}>
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "6px" }}>Document Type</label>
+                <label style={{ display: "block", fontSize: "12px", color: "var(--text-muted)", marginBottom: "6px" }}>Document Type</label>
                 <select
                   value={documentType}
                   onChange={(e) => setDocumentType(e.target.value)}
-                  style={{ width: "100%", padding: "10px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", color: "white" }}
+                  style={{ width: "100%", padding: "10px", background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", borderRadius: "8px", color: "var(--text-main)" }}
                 >
                   <option value="pricing_guide">Pricing Guide</option>
                   <option value="terms_of_service">Terms of Service</option>
@@ -600,24 +602,24 @@ export function Catalog({ tenants }: CatalogProps) {
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "6px" }}>Registration No Check</label>
+                <label style={{ display: "block", fontSize: "12px", color: "var(--text-muted)", marginBottom: "6px" }}>Registration No Check</label>
                 <input
                   type="text"
                   value={registrationNumber}
                   onChange={(e) => setRegistrationNumber(e.target.value)}
                   placeholder="REG-TEST-9981"
-                  style={{ width: "100%", padding: "10px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", color: "white" }}
+                  style={{ width: "100%", padding: "10px", background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", borderRadius: "8px", color: "var(--text-main)" }}
                 />
               </div>
             </div>
 
             <div style={{ marginBottom: "20px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                <label style={{ fontSize: "12px", color: "#94A3B8" }}>Document Content / Product Specs *</label>
+                <label style={{ fontSize: "12px", color: "var(--text-muted)" }}>Document Content / Product Specs *</label>
                 <label style={{
-                  background: "rgba(56, 189, 248, 0.15)",
-                  border: "1px solid rgba(56, 189, 248, 0.4)",
-                  color: "#38BDF8",
+                  background: "rgba(2, 132, 199, 0.12)",
+                  border: "1px solid rgba(2, 132, 199, 0.3)",
+                  color: "#0284C7",
                   padding: "4px 10px",
                   borderRadius: "6px",
                   fontSize: "11px",
@@ -642,7 +644,7 @@ export function Catalog({ tenants }: CatalogProps) {
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Upload file or enter raw product details, terms, and specs for A1 vector indexing..."
                 required
-                style={{ width: "100%", padding: "10px", background: "#0A0C10", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", color: "white", fontSize: "13px" }}
+                style={{ width: "100%", padding: "10px", background: "var(--bg-dark)", border: "1px solid var(--bg-card-border)", borderRadius: "8px", color: "var(--text-main)", fontSize: "13px" }}
               />
             </div>
 
